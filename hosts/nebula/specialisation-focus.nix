@@ -63,6 +63,8 @@ in
           scarlett-gui = enabled;
           losless-cut = enabled;
           nix-flatpak = {
+            super-productivity = enabled;
+
             ## Creative
             trenchbroom = enabled;
             krita = enabled;

@@ -60,6 +60,7 @@ in
           nix-flatpak = {
             ## Tools
             proton-plus = enabled;
+            super-productivity = enabled;
 
             ## Creative
             trenchbroom = enabled;
