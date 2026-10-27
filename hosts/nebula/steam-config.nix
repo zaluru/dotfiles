@@ -17,6 +17,7 @@ let
     env = {
       LD_PRELOAD = "";
       PROTON_ENABLE_WAYLAND = 1;
+      WAYLANDDRV_PRIMARY_MONITOR = "DP-1"; # Fixes issue where some games spawn their window on multiple monitors rather than the main one
     };
     wrappers = [
       mangohud
