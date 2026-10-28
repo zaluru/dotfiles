@@ -122,15 +122,18 @@ in
         '';
 
         # Remove titlebar
-        "breezrc".text = ''
-          [Windeco Exception 0]
-          BorderSize=0
-          Enabled=true
-          ExceptionPattern=.*
-          ExceptionType=0
-          HideTitleBar=true
-          Mask=0
-        '';
+        "breezerc" = {
+          force = true;
+          text = ''
+            [Windeco Exception 0]
+            BorderSize=0
+            Enabled=true
+            ExceptionPattern=.*
+            ExceptionType=0
+            HideTitleBar=true
+            Mask=0
+          '';
+        };
       };
 
       # TODO: https://github.com/nix-community/plasma-manager/issues/419
