@@ -120,6 +120,17 @@ in
           export ANKI_WAYLAND=1
           export NIXOS_OZONE_WL=1
         '';
+
+        # Remove titlebar
+        "breezrc".text = ''
+          [Windeco Exception 0]
+          BorderSize=0
+          Enabled=true
+          ExceptionPattern=.*
+          ExceptionType=0
+          HideTitleBar=true
+          Mask=0
+        ''
       };
 
       # TODO: https://github.com/nix-community/plasma-manager/issues/419
