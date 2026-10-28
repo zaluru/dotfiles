@@ -130,7 +130,7 @@ in
           ExceptionType=0
           HideTitleBar=true
           Mask=0
-        ''
+        '';
       };
 
       # TODO: https://github.com/nix-community/plasma-manager/issues/419
