@@ -40,7 +40,7 @@ in
     wallpaper = mkOpt (types.listOf types.str) [
       "${builtins.toString (
         inputs.nix-private-config
-        + /media/wallpapers/nanomortis/Live_and_Let_Die_upscayl_4x_realesr-animevideov3-x4.png
+        + /media/wallpapers/urushi_lacker/Katsushika_Hokusai_x_Hatsune_Miku.jpg
       )}"
       "${builtins.toString (
         inputs.nix-private-config + /media/wallpapers/arca.live-b-tsfiction-104052638.png
