@@ -58,6 +58,8 @@ let
     "892970".name = "Valheim";
     "3393110".name = "AION 2";
     "4436200".name = "FluxWerks";
+    "1594320".name = "Captain_of_Industry";
+    "463530".name = "Empires_of_the_Undergrowth";
   };
 in
 {
