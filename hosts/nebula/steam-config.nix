@@ -9,6 +9,20 @@
 let
   inherit (config.mine) user;
 
+  # Paste steam game store url to generate steam config
+  steam-app-cfg = pkgs.writeShellScriptBin "steam-app-cfg" ''
+    for url in "$@"; do
+      if [[ "$url" =~ /app/([0-9]+)/([^/?#]+) ]]; then
+        app_id="''${BASH_REMATCH[1]}"
+        game_name="''${BASH_REMATCH[2]}"
+
+        printf '"%s".name = "%s";\n' "$app_id" "$game_name"
+      else
+        echo "Invalid Steam URL: $url" >&2
+      fi
+    done
+  '';
+
   mangohud = lib.getExe' pkgs.mangohud "mangohud";
   gamemoderun = lib.getExe' pkgs.gamemode "gamemoderun";
 
@@ -47,15 +61,18 @@ let
   };
 in
 {
-  config.home-manager.users.${user.name} = {
-    imports = [ inputs.steam-config-nix.homeModules.default ];
+  config = {
+    home-manager.users.${user.name} = {
+      imports = [ inputs.steam-config-nix.homeModules.default ];
 
-    programs.steam.config = {
-      enable = true;
-      onSteamRunning = "wait";
-      notifications = true;
+      programs.steam.config = {
+        enable = true;
+        onSteamRunning = "wait";
+        notifications = true;
 
-      apps = lib.mapAttrs (_: lib.recursiveUpdate defaults) games;
+        apps = lib.mapAttrs (_: lib.recursiveUpdate defaults) games;
+      };
     };
+    environment.systemPackages = [ steam-app-cfg ];
   };
 }
