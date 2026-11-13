@@ -25,7 +25,7 @@ in
         name = "main";
         login = {
           enable = true;
-          setupKeyFile = "/run/secrets/netbird-main-setup-key";
+          setupKeyFile = config.sops.secrets."netbird-main-setup-key".path;
           #systemdDependencies = [ "sops-install-secrets.service" ]; # TODO: this for some reason leads to the service failing to authenticate
         };
         openFirewall = true;
