@@ -19,6 +19,10 @@ in
 
   config = mkIf cfg.enable {
     mine = {
+      home-manager = {
+        email = enabled;
+      };
+
       apps = {
         brave = enabled;
         discord = enabled;

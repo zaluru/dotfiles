@@ -7,6 +7,7 @@
 let
 
   inherit (lib) mkEnableOption mkIf;
+  inherit (config.mine) user;
   cfg = config.mine.apps.thunderbird;
 
 in
@@ -16,8 +17,23 @@ in
   };
 
   config = mkIf cfg.enable {
-    programs.thunderbird = {
-      enable = true;
+    home-manager.users.${user.name} = { lib, ... }: {
+
+      programs.thunderbird = {
+        enable = true;
+
+        profiles."default" = {
+          isDefault = true;
+
+          settings = {
+            "mail.spam.manualMark" = true;
+          };
+        };
+      };
+      accounts.email.accounts."main".thunderbird = {
+        enable = true;
+        profiles = [ "default" ];
+      };
     };
   };
 }

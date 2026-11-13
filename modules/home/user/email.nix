@@ -15,28 +15,11 @@ in
 
     home-manager.users.${user.name} = { lib, ... }: {
 
-      programs.thunderbird = {
-        enable = true;
-
-        profiles."default" = {
-          isDefault = true;
-
-          settings = {
-            "mail.spam.manualMark" = true;
-          };
-
-        };
-      };
-
       accounts.email.accounts = {
         # Configured in the nix-private-config home manager module
         "main" = {
+          enable = true;
           primary  = true;
-
-          thunderbird = {
-            enable = true;
-            profiles = [ "default" ];
-          };
         };
       };
     };
