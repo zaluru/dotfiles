@@ -32,6 +32,11 @@ in
         # TODO: This is not a home manager moudle so config references the system config, have to think about how to aproach this
         configPath = "${config.home-manager.users.${user.name}.xdg.configHome}/mozilla/firefox";
         profiles = {
+          focus = {
+            id = 1;
+            name = "focus";
+            isDefault = false;
+          };
           default = {
             id = 0;
             name = "default";
@@ -62,6 +67,7 @@ in
                       ];
                     }
                   ];
+                  icon = "https://cdn.search.brave.com/serp/v3/_app/immutable/assets/favicon.D8QUkFNh.ico";
                 };
 
                 "Nix Packages" = {
@@ -79,6 +85,23 @@ in
                   icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
                   definedAliases = [ "@np" ];
                 };
+
+                "Nix Packages Issuse" = {
+                  urls = [
+                    {
+                      template = "https://github.com/NixOS/nixpkgs/issues";
+                      params = [
+                        {
+                          name = "q";
+                          value = "is%3Aissue+state%3Aopen+{searchTerms}";
+                        }
+                      ];
+                    }
+                  ];
+                  icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+                  definedAliases = [ "@npi" ];
+                };
+
                 "Nix Options" = {
                   urls = [
                     {
@@ -93,6 +116,22 @@ in
                   ];
                   icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
                   definedAliases = [ "@no" ];
+                };
+
+                "Nix Discourse" = {
+                  urls = [
+                    {
+                      template = "https://discourse.nixos.org/search";
+                      params = [
+                        {
+                          name = "q";
+                          value = "{searchTerms}";
+                        }
+                      ];
+                    }
+                  ];
+                  icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+                  definedAliases = [ "@nd" ];
                 };
 
                 "Home Manager" = {
@@ -130,6 +169,23 @@ in
                   icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
                   definedAliases = [ "@nw" ];
                 };
+
+                "Flathub" = {
+                  urls = [
+                    {
+                      template = "https://flathub.org/en/apps/search";
+                      params = [
+                        {
+                          name = "q";
+                          value = "{searchTerms}";
+                        }
+                      ];
+                    }
+                  ];
+                  icon = "https://dl.flathub.org/assets/_next/public/favicon.svg";
+                  definedAliases = [ "@fh" ];
+                };
+
                 bing.metaData.hidden = true;
                 google.metaData.hidden = true;
                 ddg.metaData.hidden = true;
