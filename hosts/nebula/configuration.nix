@@ -20,6 +20,7 @@ in
     ./steam-config.nix
     ./specialisation-kde.nix
     ./specialisation-focus.nix
+    ./internet-sharing.nix
     #./specialisation-steam-ui.nix
     ../../overlays/inputs
     (inputs.import-tree ../../modules)
