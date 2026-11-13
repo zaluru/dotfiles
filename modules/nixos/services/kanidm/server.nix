@@ -31,7 +31,7 @@ in
     # kanidm system domain set-image ~/downloads/multifactor-authenticator.svg
 
     services.kanidm = {
-      package = lib.mkDefault pkgs.kanidmWithSecretProvisioning_1_11;
+      package = lib.mkDefault pkgs.kanidmWithSecretProvisioning_1_12;
       server = {
         enable = true;
 
@@ -55,6 +55,11 @@ in
           #ldap_client_address_info = {
           #  proxy-v2 = ["127.0.0.1" "127.0.0.0/8"];
           #};
+          online_backup = {
+            schedule = "00 22 * * *";
+            versions = 7;
+            path = "/var/lib/kanidm/backups";
+          };
         };
 
       };
