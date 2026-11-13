@@ -47,6 +47,7 @@ in
         };
         services = {
           openssh = enabled;
+          journald-limits = enabled;
         };
         defaultLocales = enabled;
       };
