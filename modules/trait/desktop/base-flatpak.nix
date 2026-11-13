@@ -28,6 +28,7 @@ in
           enable = true;
           onlyoffice = enabled;
           bitwarden = enabled;
+          ente-auth = enabled;
         };
       };
     };
