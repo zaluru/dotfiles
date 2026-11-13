@@ -19,6 +19,9 @@ in
 
   config = mkIf cfg.enable {
     mine = {
+
+      user.icon = enabled;
+
       home-manager = {
         email = enabled;
       };
