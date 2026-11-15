@@ -29,6 +29,7 @@ in
           onlyoffice = enabled;
           bitwarden = enabled;
           ente-auth = enabled;
+          grayjay = enabled;
         };
       };
     };
