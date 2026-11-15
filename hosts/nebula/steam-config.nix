@@ -60,6 +60,8 @@ let
     "4436200".name = "FluxWerks";
     "1594320".name = "Captain_of_Industry";
     "463530".name = "Empires_of_the_Undergrowth";
+    "1817800".name = "Oddsparks_An_Automation_Adventure";
+    "1894430".name = "Plan_B_Terraform";
   };
 in
 {
