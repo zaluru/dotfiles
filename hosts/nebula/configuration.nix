@@ -65,7 +65,7 @@ in
       };
 
       home-manager = {
-        presenterm = enabled;
+        #presenterm = enabled;
       };
 
       apps = {
@@ -98,9 +98,6 @@ in
       };
 
       services = {
-        #nixarr = enabled;
-        #nixflix = enabled; 
-        #nextdns = enabled;
         lact = enabled;
         #sunshine = enabled;
         yubikey-agent = enabled;
@@ -141,11 +138,10 @@ in
           sysadmin = true;
         };
         #video.amd = enabled;
-        #virtualisation = {
-        #  libvirtd = enabled;
-        #};
+        virtualisation = {
+          libvirtd = enabled;
+        };
       };
     };
   };
 }
-
