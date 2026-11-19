@@ -27,7 +27,7 @@ let
   gamemoderun = lib.getExe' pkgs.gamemode "gamemoderun";
 
   defaults = {
-    compatTool = "GE-Proton11-11-x86_64";
+    compatTool = "GE-Proton11-12-x86_64";
     env = {
       LD_PRELOAD = "";
       PROTON_ENABLE_WAYLAND = 1;
@@ -62,6 +62,7 @@ let
     "463530".name = "Empires_of_the_Undergrowth";
     "1817800".name = "Oddsparks_An_Automation_Adventure";
     "1894430".name = "Plan_B_Terraform";
+    "1799840".name = "Queens_Domain";
   };
 in
 {
