@@ -44,7 +44,7 @@ in
           bruno = enabled;
           #puddletag = enabled;
           vlc = enabled;
-          #zed = enabled;
+          zed = enabled;
           obs = enabled;
           blender = enabled;
           davinci-resolve = enabled;

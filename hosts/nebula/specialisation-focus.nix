@@ -49,7 +49,7 @@ in
           discord.enable = lib.mkForce false; 
           bruno = enabled;
           vlc = enabled;
-          #zed = enabled;
+          zed = enabled;
           obs = enabled;
           blender = enabled;
           davinci-resolve = enabled;
