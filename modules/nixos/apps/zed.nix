@@ -21,6 +21,7 @@ in
     home-manager.users.${user.name} = {
       programs.zed-editor = {
         enable = true;
+        package = pkgs.unstable.zed-editor;
         extraPackages = [ pkgs.nixd ];
         extensions = [
           "nix"
