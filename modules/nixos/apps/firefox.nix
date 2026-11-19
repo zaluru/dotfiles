@@ -186,6 +186,22 @@ in
                   definedAliases = [ "@fh" ];
                 };
 
+                "ProtonDB" = {
+                  urls = [
+                    {
+                      template = "https://www.protondb.com/search";
+                      params = [
+                        {
+                          name = "q";
+                          value = "{searchTerms}";
+                        }
+                      ];
+                    }
+                  ];
+                  icon = "https://head.protondb.pages.dev/sites/protondb/images/favicon-16x16.png";
+                  definedAliases = [ "@pdb" ];
+                };
+
                 bing.metaData.hidden = true;
                 google.metaData.hidden = true;
                 ddg.metaData.hidden = true;
