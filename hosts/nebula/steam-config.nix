@@ -53,6 +53,11 @@ let
       };
     };
 
+    "1799840" = {
+      name = "Queens_Domain";
+      compatTool = "proton-cachyos-11.0-20261015-slr-x86_64";
+    };
+
     "1874880".name = "Arma Reforger";
     "1062090".name = "Timberborn";
     "892970".name = "Valheim";
@@ -62,7 +67,6 @@ let
     "463530".name = "Empires_of_the_Undergrowth";
     "1817800".name = "Oddsparks_An_Automation_Adventure";
     "1894430".name = "Plan_B_Terraform";
-    "1799840".name = "Queens_Domain";
   };
 in
 {
