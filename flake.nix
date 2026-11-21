@@ -25,13 +25,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hyprland = {
-      url = "https://github.com/hyprwm/Hyprland";
-      type = "git";
-      ref = "refs/tags/v0.46.0";
-      submodules = true;
-    };
-
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -110,7 +103,6 @@
       home-manager,
       import-tree,
       nix-private-config,
-      hyprland,
       plasma-manager,
       nix-flatpak,
       astronvim,
