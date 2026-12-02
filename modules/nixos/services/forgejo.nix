@@ -54,18 +54,33 @@ in
         openid = {
           ENABLE_OPENID_SIGNIN = false;
         };
+        oauth2_client = {
+          ENABLE_AUTO_REGISTRATION = true;
+          ACCOUNT_LINKING = "disabled";
+        };
       };
     };
 
-    sops.secrets.forgejo-admin-password.owner = "forgejo";
+    sops.secrets = {
+      forgejo-admin-password.owner = "forgejo";
+      forgejo-oauth2-secret = {
+        key = "kanidm-oauth2-forgejo-secret";
+        owner = "forgejo";
+      };
+    };
     systemd.services.forgejo.preStart =
       let
-        adminCmd = "${lib.getExe config.services.forgejo.package} admin user";
+        forgejo-cmd = "${lib.getExe config.services.forgejo.package}";
         pwd = config.sops.secrets.forgejo-admin-password;
+        oauth2-secret = config.sops.secrets.forgejo-oauth2-secret;
+        oauth2-key = "forgejo";
+        oauth2-name = "kanidm";
         user = "admin-zaluru"; # Forgejo doesn't allow creation of an account named "admin"
       in
       ''
-        ${adminCmd} create --admin --email "root@localhost" --username ${user} --password "$(tr -d '\n' < ${pwd.path})" || true
+        ${forgejo-cmd} admin user create --admin --email "root@localhost" --username ${user} --password "$(tr -d '\n' < ${pwd.path})" || true
+
+        ${forgejo-cmd} admin auth add-oauth --provider openidConnect --name ${oauth2-name} --key ${oauth2-key} --secret "$(tr -d '\n' < ${oauth2-secret.path})" --auto-discover-url=https://idm.i.zaluru.com/oauth2/openid/forgejo/.well-known/openid-configuration --scopes='openid email' || true
       '';
 
     environment.systemPackages = [ pkgs.forgejo-cli ];
