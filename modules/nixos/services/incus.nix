@@ -21,6 +21,12 @@ in
 
   config = mkIf cfg.enable {
 
+    # If netbird dns is not resolving at start the service has to be restarted for the web ui to work, with this it works fine
+    systemd.services.incus = {
+      after = [ "netbird-main-online.service" ];
+      requires = [ "netbird-main-online.service" ];
+    };
+
     virtualisation.incus = {
       enable = true;
       ui.enable = true;
