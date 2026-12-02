@@ -29,6 +29,7 @@ in
         inherit user;
         inherit allowed-unfree-packages;
       };
+      backupFileExtension = "hmbak";
       users.${user.name}.imports = [ ./_home.nix ];
     };
   };
