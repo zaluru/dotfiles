@@ -29,6 +29,7 @@ in
         };
         plasma-login = enabled;
         default-apps = enabled;
+        gtk-theme = enabled;
       };
       system = {
         services = {
