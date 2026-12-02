@@ -9,6 +9,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     pelican-wings.url = "https://codeberg.org/zaluru/pelican-wings-flake/archive/master.tar.gz";
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
+    recomplauncher.url = "github:elripalda/RecompLauncher/v0.90.0-beta.69";
 
     nix-private-config = {
       url = "git+ssh://git@codeberg.org/zaluru/nix-private-config.git?ref=main&shallow=1";
@@ -122,6 +123,7 @@
       #stylix,
       #nixos-wsl,
       #affinity-nix,
+      recomplauncher,
       ...
     }@inputs:
     let
