@@ -17,7 +17,7 @@ in
   };
   config = mkIf cfg.enable {
     environment.systemPackages = [
-      inputs.recomplauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.unstable.recomplauncher
     ];
   };
 }

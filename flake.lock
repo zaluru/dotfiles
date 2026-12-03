@@ -390,11 +390,11 @@
         "vpn-confinement": "vpn-confinement"
       },
       "locked": {
-        "lastModified": 1796271387,
-        "narHash": "sha256-2S3TS3RBLxy7pzX/aSu0qNmAv73wI/RZYbXiz0XK1Nk=",
+        "lastModified": 1796327240,
+        "narHash": "sha256-VlJVz/2O3IULxN3exAkd9hk+rXaYjtOoXRfYldXgLQA=",
         "owner": "kiriwalawren",
         "repo": "nixflix",
-        "rev": "4d67fdcc28dc2f592adebbd1544c8e9322d1bb0e",
+        "rev": "9fb1627a47f6f2daaa2f33602f53d8a4ab873ea9",
         "type": "github"
       },
       "original": {
@@ -599,22 +599,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_8": {
-      "locked": {
-        "lastModified": 1794386569,
-        "narHash": "sha256-x9sADJvoVG0L6RejZB+/BB4YiGZFBZrfTlhF4uBq1tQ=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "d4f25a3e562008648d45bcf2d70bcc7422cad84e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -713,25 +697,6 @@
         "type": "github"
       }
     },
-    "recomplauncher": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_8"
-      },
-      "locked": {
-        "lastModified": 1795866018,
-        "narHash": "sha256-00gbol9kNanx9rMCQovKewBrGnPm+RGM2iUDzFOGpHg=",
-        "owner": "elripalda",
-        "repo": "RecompLauncher",
-        "rev": "ba3954c28d32c4f38df3e95df1278e8ca20c3e03",
-        "type": "github"
-      },
-      "original": {
-        "owner": "elripalda",
-        "ref": "v0.90.0-beta.70",
-        "repo": "RecompLauncher",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "astronvim": "astronvim",
@@ -756,7 +721,6 @@
         "plasma-manager": "plasma-manager",
         "proxmox-nixos": "proxmox-nixos",
         "quadlet-nix": "quadlet-nix",
-        "recomplauncher": "recomplauncher",
         "sops-nix": "sops-nix",
         "steam-config-nix": "steam-config-nix",
         "unstable": "unstable"
@@ -769,11 +733,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795471345,
-        "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
+        "lastModified": 1796303628,
+        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
         "type": "github"
       },
       "original": {

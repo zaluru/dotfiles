@@ -10,7 +10,6 @@
     pelican-wings.url = "https://codeberg.org/zaluru/pelican-wings-flake/archive/master.tar.gz";
     #pelican-wings.url = "path:/home/zaluru/projects/infra/pterodactyl-wings-flake";
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
-    recomplauncher.url = "github:elripalda/RecompLauncher/v0.90.0-beta.70";
 
     nix-private-config = {
       url = "git+ssh://git@codeberg.org/zaluru/nix-private-config.git?ref=main&shallow=1";
@@ -126,7 +125,6 @@
       #stylix,
       #nixos-wsl,
       #affinity-nix,
-      recomplauncher,
       ...
     }@inputs:
     let
