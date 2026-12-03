@@ -28,7 +28,7 @@ in
     programs.fish = {
       enable = true;
       shellAliases = config.mine.defaults.aliases.eza // config.mine.defaults.aliases.systemctl;
-      promptInit = mkIf pkgs.stdenv.isDarwin "starship init fish | source";
+      promptInit = mkIf pkgs.stdenv.hostPlatform.isDarwin "starship init fish | source";
       interactiveShellInit = ''
         set -U fish_greeting ""
         set -g fish_pager_color_prefix 444444

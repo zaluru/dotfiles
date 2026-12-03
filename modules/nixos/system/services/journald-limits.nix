@@ -16,11 +16,11 @@ in
   };
 
   config = mkIf cfg.enable {
-    services.journald.extraConfig = ''
-      SystemMaxUse=500M
-      SystemKeepFree=1G
-      MaxRetentionSec=1month
-      MaxFileSec=1week
-    '';
+    services.journald.settings.Journal = {
+      SystemMaxUse = "500M";
+      SystemKeepFree = "1G";
+      MaxRetentionSec = "1month";
+      MaxFileSec = "1week";
+    };
   };
 }

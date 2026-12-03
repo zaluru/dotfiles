@@ -16,7 +16,7 @@ let
 
 in
 {
-  config = mkIf (cfg.enable && pkgs.stdenv.isDarwin) {
+  config = mkIf (cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) {
     home-manager.users.${user.name} = starship_config;
   };
 }

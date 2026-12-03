@@ -20,7 +20,7 @@ in
     home-manager.users.${user.name} = {
       programs.ghostty = {
         enable = true;
-        package = mkIf pkgs.stdenv.isDarwin pkgs.emptyDirectory; # ghostty is wip on darwin, installing via homebrew, hacky workaround to use home-manager for config
+        package = mkIf pkgs.stdenv.hostPlatform.isDarwin pkgs.emptyDirectory; # ghostty is wip on darwin, installing via homebrew, hacky workaround to use home-manager for config
         settings = {
           confirm-close-surface = false;
           background-opacity = "0.95";
@@ -31,7 +31,7 @@ in
           gtk-adwaita = true;
           adw-toolbar-style = "raised-border";
 
-          font-size = if pkgs.stdenv.isDarwin then "12" else "11";
+          font-size = if pkgs.stdenv.hostPlatform.isDarwin then "12" else "11";
 
           font-feature = [
             "-liga"

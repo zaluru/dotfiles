@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     import-tree.url = "github:denful/import-tree";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
@@ -8,16 +8,18 @@
     nixarr.url = "github:rasmus-kirk/nixarr";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     pelican-wings.url = "https://codeberg.org/zaluru/pelican-wings-flake/archive/master.tar.gz";
+    #pelican-wings.url = "path:/home/zaluru/projects/infra/pterodactyl-wings-flake";
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
-    recomplauncher.url = "github:elripalda/RecompLauncher/v0.90.0-beta.69";
+    recomplauncher.url = "github:elripalda/RecompLauncher/v0.90.0-beta.70";
 
     nix-private-config = {
       url = "git+ssh://git@codeberg.org/zaluru/nix-private-config.git?ref=main&shallow=1";
+      #url = "path:/home/zaluru/projects/infra/nix-private-config";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -53,7 +55,7 @@
     };
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
     };
 
     sops-nix = {
@@ -62,7 +64,7 @@
     };
 
     jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS/8f97d1dee8c0971b01cd6b17ccf913e8bb70f5d5";
+      url = "github:Jovian-Experiments/Jovian-NixOS/0675c52b1fb3b358c5d4c835f8d879f1428f4c71";
     };
 
     microvm = {
@@ -74,7 +76,8 @@
 
     # Pinned packages
     # You can find the nixpkgs reference easly at https://www.nixhub.io/
-    davinci-resolve-pkgs.url = "github:nixos/nixpkgs/6368eda62c9775c38ef7f714b2555a741c20c72d"; # version 20.3.2
+    davinci-resolve-pkgs.url = "github:nixos/nixpkgs/d7bdd02a6b4b47fc8706eb3d1aee52bcf7c8a060"; # version 21.1.2
+    mesa-pkgs.url = "github:nixos/nixpkgs/b2433d29596bc700a008ba0c70aa1659e7595b0c"; # version 26.2.3
 
     steam-config-nix = {
       url = "github:different-name/steam-config-nix";

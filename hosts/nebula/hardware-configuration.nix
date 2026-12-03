@@ -86,6 +86,7 @@
   hardware = {
     graphics = {
       enable = true;
+      package = pkgs.mesa-pkgs.mesa; # TODO: Remove when fixed: https://github.com/NixOS/nixpkgs/issues/578819 and https://github.com/NixOS/nixpkgs/issues/557626
       enable32Bit = true;
       extraPackages = with pkgs; [
         #amdvlk # if i want to use this driver rather than radv for some cases
@@ -99,7 +100,8 @@
         # provides both rusticl and the old clover, clover breaks davinci resolve
         # can choose between rocm and opencl with
         # OCL_ICD_VENDORS=rusticl.icd davinci-resolve
-        mesa.opencl
+        mesa-pkgs.mesa.opencl # TODO: remove when fixed https://github.com/NixOS/nixpkgs/issues/578819 and https://github.com/NixOS/nixpkgs/issues/557626
+        #mesa.opencl
       ];
       extraPackages32 = with pkgs; [
         #driversi686Linux.amdvlk

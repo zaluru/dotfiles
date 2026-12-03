@@ -14,6 +14,7 @@ let
 
 in
 {
+  # TODO: fix
   options.mine.desktop.steam-ui = {
     enable = mkOpt types.bool false "steam-ui desktop";
   };

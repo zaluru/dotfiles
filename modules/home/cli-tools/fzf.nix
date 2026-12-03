@@ -20,6 +20,7 @@ in
     home-manager.users.${user.name} = {
       programs.fzf = {
         enable = true;
+        historyWidget.command = ""; # using atuin
         colors = {
           "fg" = "#ffffff";
           "bg" = "#161616";

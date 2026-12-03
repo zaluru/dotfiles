@@ -32,7 +32,7 @@ let
       nmap
       wakeonlan
     ]
-    ++ optionals pkgs.stdenv.isLinux [
+    ++ optionals pkgs.stdenv.hostPlatform.isLinux [
       usbutils
     ];
 
@@ -59,7 +59,7 @@ in
       ]
       ++ optionals cfg.dev dev
       ++ optionals cfg.sysadmin sysadmin
-      ++ optionals pkgs.stdenv.isDarwin [
+      ++ optionals pkgs.stdenv.hostPlatform.isDarwin [
         reattach-to-user-namespace
       ];
   };
