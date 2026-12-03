@@ -30,6 +30,7 @@ in
         inherit allowed-unfree-packages;
       };
       backupFileExtension = "hmbak";
+      overwriteBackup = true;
       users.${user.name}.imports = [ ./_home.nix ];
     };
   };
