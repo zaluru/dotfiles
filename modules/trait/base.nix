@@ -46,7 +46,10 @@ in
           flakes = enabled;
         };
         services = {
-          openssh = enabled;
+          openssh = {
+            enable = true;
+            vpnOnly = true;
+          };
           journald-limits = enabled;
           fix-dbus-file-duplicate-warning = enabled;
         };

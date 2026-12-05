@@ -15,6 +15,7 @@ in
   options.mine.system.services.openssh = {
     enable = mkEnableOption "Enable OpenSSH";
     root = mkEnableOption "Allow root login via SSH Keys";
+    vpnOnly = mkEnableOption "Allow ssh only over vpn";
   };
 
   config = mkIf cfg.enable {
@@ -31,6 +32,9 @@ in
         PermitRootLogin = if cfg.root then "prohibit-password" else mkDefault "no";
       };
     };
+
+    services.openssh.openFirewall = !cfg.vpnOnly;
+    networking.firewall.interfaces."nb-main".allowedTCPPorts = mkIf cfg.vpnOnly [ 22 ];
 
     programs.ssh.knownHostsFiles = [
       (pkgs.writeText "codeberg.keys" ''
