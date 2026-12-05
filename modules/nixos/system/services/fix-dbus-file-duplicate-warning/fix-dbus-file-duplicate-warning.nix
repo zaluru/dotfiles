@@ -10,7 +10,7 @@ let
   cfg = config.mine.system.services.fix-dbus-file-duplicate-warning;
 
   myOverlay = final: prev: {
-    # Remove when those issuse are resolved
+    # Remove when those issues are resolved
     # https://github.com/NixOS/nixpkgs/issues/303078
     # https://github.com/bus1/dbus-broker/issues/474
     # 
