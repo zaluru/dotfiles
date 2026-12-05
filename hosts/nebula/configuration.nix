@@ -30,7 +30,6 @@ in
 
   config = {
 
-
     system.stateVersion = "24.11";
 
     # TODO: check if this even works (from what i remember reading - not really)
@@ -52,7 +51,6 @@ in
       #  recursive = true;
       #};
     };
-
 
     mine = {
       trait = {
@@ -90,7 +88,6 @@ in
         man-nvim = enabled;
         bat = enabled;
       };
-
 
       container = {
         quadlet-nix = {

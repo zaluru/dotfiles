@@ -17,8 +17,8 @@ in
     icon = lib.mkOption {
       description = "Path to icon file";
       type = lib.types.str;
-      default = "${builtins.toString ( inputs.nix-private-config + /media/user-icons/disillusion.png )}";
-    }; 
+      default = "${builtins.toString (inputs.nix-private-config + /media/user-icons/disillusion.png)}";
+    };
   };
 
   config = mkIf cfg.enable {

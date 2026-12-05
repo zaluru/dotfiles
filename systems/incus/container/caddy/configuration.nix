@@ -21,21 +21,21 @@ in
   config = {
     services.caddy = {
       enable = true;
-      globalConfig = ''    
+      globalConfig = ''
         acme_dns bunny {
           access_key {$BUNNY_API_KEY}
         }
       '';
       package = pkgs.caddy.withPlugins {
-        plugins = [ 
+        plugins = [
           "github.com/caddy-dns/bunny@v1.2.0"
           #"github.com/lixmal/caddy-netbird@v0.2.28" # Wait for the new version where --replace is not needed
         ];
-        hash = "sha256-92prKdGudX4MAEfUjyCrtpWoy6p5rwYxEEDnzLg2fmI=";
+        hash = "sha256-xLKSU6qoyl/qpCw0ZBjSUUvjALJosV9+J8YFQ1GZamE=";
       };
     };
-  
-    sops.secrets."bunny-net-api-key" = {};
+
+    sops.secrets."bunny-net-api-key" = { };
     sops.templates."caddy_dns_bunny.env" = {
       content = ''
         BUNNY_API_KEY=${config.sops.placeholder."bunny-net-api-key"}
@@ -43,7 +43,9 @@ in
       owner = config.systemd.services.caddy.serviceConfig.User;
     };
 
-    systemd.services.caddy.serviceConfig.EnvironmentFile = ["${config.sops.templates."caddy_dns_bunny.env".path}" ];
+    systemd.services.caddy.serviceConfig.EnvironmentFile = [
+      "${config.sops.templates."caddy_dns_bunny.env".path}"
+    ];
 
     mine = {
       trait = {

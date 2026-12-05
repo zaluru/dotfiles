@@ -1,8 +1,9 @@
-{ lib
-, config
-, pkgs
-, inputs
-, ...
+{
+  lib,
+  config,
+  pkgs,
+  inputs,
+  ...
 }:
 let
 
@@ -35,7 +36,6 @@ in
         #ssh-agent = enabled;
         yubikey-agent = enabled;
       };
-
 
       system = {
         networking = {

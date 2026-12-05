@@ -46,7 +46,7 @@ in
 
       caddy = {
         enable = true;
-        tls.enable = true; 
+        tls.enable = true;
         domain = "arr.zaluru.com";
       };
 
@@ -72,7 +72,7 @@ in
           Preferences = {
             WebUI = {
               Username = "${config.nix-private.nixflix.qbittorrent.Username}";
-              Password_PBKDF2 = "${config.nix-private.nixflix.qbittorrent.Password_PBKDF2}"; 
+              Password_PBKDF2 = "${config.nix-private.nixflix.qbittorrent.Password_PBKDF2}";
               #Address = "127.0.0.1";
             };
             General.Locale = "en";
@@ -115,7 +115,7 @@ in
           };
         };
       };
-/*
+      /*
       sabnzbd = {
         enable = true;
         settings = {
@@ -124,7 +124,7 @@ in
           };
         };
       };
-*/
+      */
       jellyfin = {
         enable = true;
         apiKey._secret = config.sops.secrets."jellyfin/api_key".path;

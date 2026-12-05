@@ -16,7 +16,9 @@ in
   options.mine.services.perses = {
     enable = mkEnableOption "Enable Perses - observability visualization.";
     port = mkOpt types.int 8080 "Web interface port";
-    domain = mkOpt types.str "perses.${config.mine.system.networking.hostName}.h.zaluru.com" "Domain under which perses will be available";
+    domain =
+      mkOpt types.str "perses.${config.mine.system.networking.hostName}.h.zaluru.com"
+        "Domain under which perses will be available";
   };
 
   config = mkIf cfg.enable {
@@ -25,12 +27,11 @@ in
       listenAddress = "127.0.0.1";
     };
 
-    services.caddy.virtualHosts.${cfg.domain}.extraConfig =
-      ''
-        reverse_proxy http://127.0.0.1:${toString cfg.port} {
-          header_up Host {host}
-          header_up X-Forwarded-Proto {scheme}
-        }
-      '';
+    services.caddy.virtualHosts.${cfg.domain}.extraConfig = ''
+      reverse_proxy http://127.0.0.1:${toString cfg.port} {
+        header_up Host {host}
+        header_up X-Forwarded-Proto {scheme}
+      }
+    '';
   };
 }

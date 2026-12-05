@@ -36,8 +36,14 @@ in
     # TODO: move this to some generic module, so i can change what is required, for example a diffrent vpn rather than netbird, and be dependent on it, not hardcoded to netbird.
     systemd.services.netbird-main-online = {
       description = "Wait for NetBird interface and dns";
-      after = [ "netbird-main.service" "systemd-resolved.service" ];
-      requires = [ "netbird-main.service" "systemd-resolved.service" ];
+      after = [
+        "netbird-main.service"
+        "systemd-resolved.service"
+      ];
+      requires = [
+        "netbird-main.service"
+        "systemd-resolved.service"
+      ];
       partOf = [ "netbird-main.service" ];
 
       path = with pkgs; [

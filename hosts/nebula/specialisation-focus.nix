@@ -46,7 +46,7 @@ in
             "*://discourse.nixos.org/*"
           ];
           brave.enable = lib.mkForce false;
-          discord.enable = lib.mkForce false; 
+          discord.enable = lib.mkForce false;
           bruno = enabled;
           vlc = enabled;
           zed = enabled;

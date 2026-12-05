@@ -1,8 +1,9 @@
-{ lib
-, config
-, pkgs
-, inputs
-, ...
+{
+  lib,
+  config,
+  pkgs,
+  inputs,
+  ...
 }:
 let
 
@@ -33,7 +34,8 @@ in
       };
       system = {
         services = {
-          keyring-pam-kde = enabled; 
+          keyring-pam-kde = enabled;
+          #keyring-oo7 = enabled;
         };
       };
     };

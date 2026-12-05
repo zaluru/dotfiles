@@ -1,4 +1,9 @@
-{ lib, config, inputs, ... }:
+{
+  lib,
+  config,
+  inputs,
+  ...
+}:
 let
   inherit (lib) mkEnableOption mkIf;
   inherit (config.mine) user;
@@ -19,7 +24,7 @@ in
         # Configured in the nix-private-config home manager module
         "main" = {
           enable = true;
-          primary  = true;
+          primary = true;
         };
       };
     };

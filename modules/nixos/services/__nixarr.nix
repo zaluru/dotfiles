@@ -18,9 +18,9 @@ in
     enable = mkOpt types.bool false "nixarr";
   };
 
-    imports = [
-      inputs.nixarr.nixosModules.default
-    ];
+  imports = [
+    inputs.nixarr.nixosModules.default
+  ];
 
   config = mkIf cfg.enable {
     nixarr = {
@@ -45,7 +45,7 @@ in
         enable = true;
         #api = {
         #  enable = true;
-        #  adminPasswordFile = 
+        #  adminPasswordFile =
         #}
       };
 

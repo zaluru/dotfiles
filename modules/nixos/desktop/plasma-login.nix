@@ -1,4 +1,10 @@
-{ lib, config, inputs, pkgs, ... }:
+{
+  lib,
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 let
 
   inherit (lib) mkIf types;
@@ -23,10 +29,14 @@ in
     ];
 
     # For some reason this does not work when set in plasmalogin.conf.d
-    environment.etc."plasmalogin.conf".source =
-      pkgs.writeText "plasmalogin.conf" ''
-        [Greeter][Wallpaper][org.kde.image][General]
-        Image=file://${builtins.toString (inputs.nix-private-config + /media/wallpapers/nanomortis/Live_and_Let_Die_upscayl_4x_realesr-animevideov3-x4.png)}
-      '';
-    };
+    environment.etc."plasmalogin.conf".source = pkgs.writeText "plasmalogin.conf" ''
+      [Greeter][Wallpaper][org.kde.image][General]
+      Image=file://${
+        builtins.toString (
+          inputs.nix-private-config
+          + /media/wallpapers/nanomortis/Live_and_Let_Die_upscayl_4x_realesr-animevideov3-x4.png
+        )
+      }
+    '';
+  };
 }

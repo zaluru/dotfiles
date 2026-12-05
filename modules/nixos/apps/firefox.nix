@@ -6,7 +6,12 @@
 }:
 let
 
-  inherit (lib) mkEnableOption mkIf mkOption types;
+  inherit (lib)
+    mkEnableOption
+    mkIf
+    mkOption
+    types
+    ;
   inherit (config.mine) user;
   cfg = config.mine.apps.firefox;
 
@@ -16,7 +21,7 @@ in
     enable = mkEnableOption "Install Firefox";
     blockedSites = mkOption {
       type = types.listOf types.str;
-      default = [];
+      default = [ ];
       description = ''
         Additional URL patterns to block in Firefox.
         Uses Firefox WebsiteFilter URL pattern syntax.

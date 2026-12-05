@@ -22,7 +22,10 @@ in
     server = mkOption {
       default = null;
       description = "Choose the default web server: 'caddy' or 'nginx'";
-      type = types.enum [ "caddy" "nginx" ];
+      type = types.enum [
+        "caddy"
+        "nginx"
+      ];
     };
   };
 

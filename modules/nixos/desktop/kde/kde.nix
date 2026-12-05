@@ -39,8 +39,7 @@ in
 
     wallpaper = mkOpt (types.listOf types.str) [
       "${builtins.toString (
-        inputs.nix-private-config
-        + /media/wallpapers/urushi_lacker/Katsushika_Hokusai_x_Hatsune_Miku.jpg
+        inputs.nix-private-config + /media/wallpapers/urushi_lacker/Katsushika_Hokusai_x_Hatsune_Miku.jpg
       )}"
       "${builtins.toString (
         inputs.nix-private-config + /media/wallpapers/arca.live-b-tsfiction-104052638.png
@@ -105,7 +104,7 @@ in
 
       services.gpg-agent = {
         pinentry = {
-          package = pkgs.pinentry-qt; 
+          package = pkgs.pinentry-qt;
           program = "pinentry-qt";
         };
       };

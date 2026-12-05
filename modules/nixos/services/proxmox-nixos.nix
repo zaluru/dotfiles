@@ -23,7 +23,7 @@ in
     inputs.proxmox-nixos.nixosModules.proxmox-ve
   ];
 
-  config = lib.mkMerge [ 
+  config = lib.mkMerge [
     (lib.mkIf cfg.enable {
       nixpkgs.overlays = [
         inputs.proxmox-nixos.overlays.x86_64-linux # TODO: fix hardcoded value
@@ -76,7 +76,7 @@ in
       };
     })
     (lib.mkIf cfg.substituters.enable {
-      nix.settings =  {
+      nix.settings = {
         substituters = lib.mkAfter [
           "https://cache.saumon.network/proxmox-nixos"
         ];

@@ -21,7 +21,12 @@ in
 
     networking.interfaces.${lan} = {
       useDHCP = false;
-      ipv4.addresses = [{ address = "10.42.0.1"; prefixLength = 24; }];
+      ipv4.addresses = [
+        {
+          address = "10.42.0.1";
+          prefixLength = 24;
+        }
+      ];
     };
 
     networking.nat = {
@@ -31,7 +36,10 @@ in
     };
 
     networking.firewall.interfaces."enp5s0" = {
-      allowedUDPPorts = [ 53 67 ];
+      allowedUDPPorts = [
+        53
+        67
+      ];
       allowedTCPPorts = [ 53 ];
     };
 
