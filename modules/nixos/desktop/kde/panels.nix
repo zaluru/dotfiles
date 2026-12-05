@@ -105,10 +105,15 @@ in
                       "xdg-desktop-portal-kde"
                       "Easy Effects"
                       "Bitwarden_status_icon_1"
+                      "com.bitwarden.desktop"
                       "A PipeWire Graph Qt GUI Interface" # qpwgraph
                       "org.kde.plasma.mediacontrolle"
                       "remmina-icon"
                       "org.kde.plasma.mediacontroller"
+                      "vicinae"
+                      "org.kde.merkuro.contact.applet"
+                      "Heroic Games Launcher_status_icon_1"
+                      "tray-icon tray app main" # Recomplauncher
 
                       # Ehh electron
                       # https://github.com/electron/electron/issues/40936
