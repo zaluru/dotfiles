@@ -17,6 +17,11 @@ in
       enable = true;
     };
 
+    # Makes the plasma login UI use BreezeDark
+    systemd.tmpfiles.rules = [
+      "L+ /var/lib/plasmalogin/.config/kdeglobals - - - - ${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors"
+    ];
+
     # For some reason this does not work when set in plasmalogin.conf.d
     environment.etc."plasmalogin.conf".source =
       pkgs.writeText "plasmalogin.conf" ''
