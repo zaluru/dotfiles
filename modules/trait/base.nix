@@ -48,6 +48,7 @@ in
         services = {
           openssh = enabled;
           journald-limits = enabled;
+          fix-dbus-file-duplicate-warning = enabled;
         };
         defaultLocales = enabled;
       };
