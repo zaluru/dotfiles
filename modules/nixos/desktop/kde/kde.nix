@@ -79,6 +79,9 @@ in
 
     services.desktopManager.plasma6.enable = true;
 
+    # Removes personal information management tools like Merkuro Contacts/Calendar/Mail
+    programs.kde-pim.enable = false;
+
     home-manager.sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
 
     home-manager.users.${user.name} = {
