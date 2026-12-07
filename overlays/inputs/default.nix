@@ -14,13 +14,6 @@ let
     };
   };
 
-  mesaPkgs = final: prev: {
-    mesa-pkgs = import inputs.mesa-pkgs {
-      inherit (final) config;
-      inherit (final.stdenv.hostPlatform) system;
-    };
-  };
-
   # less disk usage, as input used 331 M, as overlay with sparseCheckout 46M
   dashboardIconsSvg = final: prev: {
     dashboard-icons-svg = prev.runCommand "dashboard-icons-svg" { } ''
@@ -41,7 +34,6 @@ in
   nixpkgs.overlays = [
     unstablePkgs
     davinciResolvePkgs
-    mesaPkgs
     dashboardIconsSvg
   ];
 }

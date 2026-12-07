@@ -76,7 +76,6 @@
     # Pinned packages
     # You can find the nixpkgs reference easly at https://www.nixhub.io/
     davinci-resolve-pkgs.url = "github:nixos/nixpkgs/d7bdd02a6b4b47fc8706eb3d1aee52bcf7c8a060"; # version 21.1.2
-    mesa-pkgs.url = "github:nixos/nixpkgs/b2433d29596bc700a008ba0c70aa1659e7595b0c"; # version 26.2.3
 
     steam-config-nix = {
       url = "github:different-name/steam-config-nix";
