@@ -67,6 +67,8 @@ let
     "463530".name = "Empires_of_the_Undergrowth";
     "1817800".name = "Oddsparks_An_Automation_Adventure";
     "1894430".name = "Plan_B_Terraform";
+    "1270580".name = "Mind_Over_Magic";
+    "2719750".name = "Star_Birds";
   };
 in
 {
