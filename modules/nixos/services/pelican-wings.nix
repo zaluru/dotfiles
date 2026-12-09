@@ -18,11 +18,8 @@ in
     enable = mkOpt types.bool false "Wings - Pelican server control plane.";
   };
 
-  imports = [
-    inputs.pelican-wings.nixosModules.default
-  ];
-
   config = mkIf cfg.enable {
+    /*
     networking.firewall.allowedTCPPorts = [
       2022
       9999
@@ -33,5 +30,6 @@ in
       enable = true;
       extraConfigFile = builtins.toFile "config.yaml" "";
     };
+    */
   };
 }

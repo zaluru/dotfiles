@@ -7,8 +7,6 @@
     musnix.url = "github:musnix/musnix";
     nixarr.url = "github:rasmus-kirk/nixarr";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    pelican-wings.url = "https://codeberg.org/zaluru/pelican-wings-flake/archive/master.tar.gz";
-    #pelican-wings.url = "path:/home/zaluru/projects/infra/pterodactyl-wings-flake";
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
 
     nix-private-config = {
@@ -116,7 +114,6 @@
       nixarr,
       nixos-hardware,
       jovian,
-      pelican-wings,
       microvm,
       quadlet-nix,
       proxmox-nixos,
