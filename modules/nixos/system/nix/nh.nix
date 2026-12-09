@@ -1,4 +1,4 @@
-{ lib, config, ... }:
+{ lib, config, pkgs, ... }:
 let
 
   inherit (lib) mkIf types;
@@ -13,6 +13,7 @@ in
   };
 
   config = mkIf cfg.enable {
+    environment.systemPackages = [ pkgs.dix ]; # Required for diffing with remote host 
     programs = {
       nh = {
         enable = true;
