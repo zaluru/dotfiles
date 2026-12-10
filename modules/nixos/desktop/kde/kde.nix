@@ -121,6 +121,7 @@ in
           export MOZ_ENABLE_WAYLAND=1
           export ANKI_WAYLAND=1
           export NIXOS_OZONE_WL=1
+          export GTK_USE_PORTAL=1
         '';
 
         # Remove titlebar
