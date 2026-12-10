@@ -27,7 +27,6 @@ in
         # Thats why I have it in a separate trait
         nix-flatpak = {
           enable = true;
-          onlyoffice = enabled;
           bitwarden = enabled;
           ente-auth = enabled;
           grayjay = enabled;

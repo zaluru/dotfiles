@@ -22,6 +22,7 @@ in
     mine = {
       apps = {
         vicinae = enabled;
+        euro-office-desktop = enabled;
       };
       desktop = {
         kde = {
