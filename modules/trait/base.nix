@@ -44,6 +44,7 @@ in
         nix = {
           unfree = enabled;
           flakes = enabled;
+          nh = enabled;
         };
         services = {
           openssh = {
