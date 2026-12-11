@@ -55,6 +55,7 @@ in
               version = "3.5.4";
             };
           };
+          recomplauncher = enabled;
           scarlett-gui = enabled;
           losless-cut = enabled;
           nix-flatpak = {

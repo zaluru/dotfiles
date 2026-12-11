@@ -69,19 +69,14 @@ in
 
       apps = {
         cables = enabled;
-        syncthing = {
-          enable = true;
-          isNix = true;
-        };
       };
 
       cli-tools = {
         ansible = enabled;
-        charm-freeze = enabled;
         devbox = enabled;
         #ncmpcpp = enabled;
         fastfetch = enabled;
-        #nixvim = enabled;
+        nixvim = enabled;
         zellij = enabled;
         tealdeer = enabled;
         croc = enabled;

@@ -169,7 +169,54 @@
                     mountOptions = [ "compress=zstd" ];
                     mountpoint = "/home";
                   };
-                  "/home/zaluru" = { };
+                  "/home/zaluru" = {
+                    mountpoint = "/home/zaluru-home";
+                  };
+                  "/home/zaluru-kde" = {
+                    mountpoint = "/home/zaluru";
+                  };
+                  "/home/zaluru-cosmic" = {
+                    mountpoint = "/home/zaluru-cosmic";
+                  };
+                  "zaluru-dev" = {
+                    mountpoint = "/home/zaluru/projects";
+                  };
+                  "zaluru-pictures" = {
+                    mountpoint = "/home/zaluru/pictures";
+                  };
+                  "zaluru-documents" = {
+                    mountpoint = "/home/zaluru/documents";
+                  };
+                  "zaluru-downloads" = {
+                    mountpoint = "/home/zaluru/downloads";
+                  };
+                  "zaluru-videos" = {
+                    mountpoint = "/home/zaluru/videos";
+                  };
+                  "zaluru-music" = {
+                    mountpoint = "/home/zaluru/music";
+                  };
+
+                  "zaluru-flatpak" = {
+                    mountpoint = "/home/zaluru/.local/share/flatpak";
+                  };
+                  "zaluru-flatpak-var" = {
+                    mountpoint = "/home/zaluru/.var/app";
+                  };
+
+                  "zaluru-brave" = {
+                    mountpoint = "/home/zaluru/.config/BraveSoftware";
+                  };
+
+                  "zaluru-discord" = {
+                    mountpoint = "/home/zaluru/.config/discord";
+                  };
+
+                  # Keyrings
+                  "zaluru-kwallet" = {
+                    mountpoint = "/home/zaluru/.local/share/kwalletd";
+                  };
+
                   "/nix" = {
                     mountOptions = [
                       "compress=zstd"
