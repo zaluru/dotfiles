@@ -23,15 +23,12 @@ in
 
   config = {
 
-
-  # Boot into a nixos iso and install with 
-  # nix run github:nix-community/nixos-anywhere -- --flake '.#<hostName>' --target-host nixos@<ip>
-
+    # Boot into a nixos iso and install with
+    # nix run github:nix-community/nixos-anywhere -- --flake '.#<hostName>' --target-host nixos@<ip>
 
     # yubikey
     services.pcscd.enable = true;
 
-    
     environment.systemPackages = with pkgs; [
       devenv
     ];
