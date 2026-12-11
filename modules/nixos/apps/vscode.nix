@@ -20,7 +20,7 @@ in
     home-manager.users.${user.name} = {
       programs.vscode = {
         enable = true;
-        package = pkgs.vscode.fhs;
+        package = pkgs.unstable.vscode.fhs;
       };
     };
   };
