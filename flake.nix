@@ -134,33 +134,24 @@
       hostDirectories = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts);
 
       mkSystem =
-        {
-          modules,
-          system ? null,
-        }:
-        nixpkgs.lib.nixosSystem (
-          {
-            inherit specialArgs modules;
-          }
-          // lib.optionalAttrs (system != null) {
-            inherit system;
-          }
-        );
+        { modules }:
+        nixpkgs.lib.nixosSystem {
+          inherit specialArgs modules;
+        };
 
       mkHost =
         name: _:
         let
           hostDir = ./hosts + "/${name}";
-
-          host = import hostDir;
-
           extraModules = hostExtraModules.${name} or [ ];
 
         in
         mkSystem {
-          modules = host.modules ++ commonModules ++ extraModules;
-
-          system = host.system or null;
+          modules = [
+            (import hostDir)
+          ]
+          ++ commonModules
+          ++ extraModules;
         };
 
       nixosConfigurations = lib.mapAttrs mkHost hostDirectories;

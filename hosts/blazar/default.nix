@@ -1,48 +1,38 @@
 {
   lib,
-  config,
   pkgs,
   inputs,
-  modulesPath,
   ...
 }:
 let
 
   inherit (lib.zaluru) enabled;
-  inherit (config.mine) user;
 
-  hostName = "quasar";
+  hostName = "blazar";
 
 in
 {
   imports = [
-    #inputs.nixos-zaluru.nixosModules.configs
-    (modulesPath + "/installer/scan/not-detected.nix")
-    (modulesPath + "/profiles/qemu-guest.nix")
     ./hardware-configuration.nix
+    ./tests.nix
     ../../overlays/inputs
     (inputs.import-tree ../../modules)
     inputs.nix-private-config.nixosModules.configs
   ];
 
   config = {
-    services.resolved.enable = true; # Required for netbird dns
 
-    system.stateVersion = "26.05";
+    # Boot into a nixos iso and install with
+    # nix run github:nix-community/nixos-anywhere -- --flake '.#<hostName>' --target-host nixos@<ip>
 
-    boot.loader.grub = {
-      enable = true;
-      efiSupport = false;
-      device = "/dev/sda";
-    };
+    # yubikey
+    services.pcscd.enable = true;
 
-    # TODO: check if this even works (from what i remember reading - not really)
-    nix.settings = {
-      max-jobs = 2;
-      cores = 2;
-    };
+    environment.systemPackages = with pkgs; [
+      devenv
+    ];
 
-    services.qemuGuest.enable = true;
+    system.stateVersion = "25.11";
 
     mine = {
 
@@ -66,8 +56,10 @@ in
 
       cli-tools = {
         fastfetch = enabled;
+        #nixvim = enabled;
         zellij = enabled;
         tealdeer = enabled;
+        croc = enabled;
         bat = enabled;
       };
 
@@ -75,14 +67,6 @@ in
       };
 
       services = {
-        #personal-website = enabled;
-        #zitadel = enabled;
-        #netbird = enabled;
-        #pelican-wings = enabled;
-        #pelican = enabled;
-        #authentik = enabled;
-        #romm = enabled;
-
         beszel.hub = enabled;
         woodpecker-server = enabled;
         kanidm.server = enabled;
@@ -90,33 +74,35 @@ in
         incus = enabled;
         forgejo = enabled;
         #ente = enabled;
-        perses = enabled;
       };
 
       system = {
+        #boot = {
+        #  grub = enabled;
+        #};
+
         networking = {
           hostName = "${hostName}";
           networkmanager = {
-            enable = false;
+            enable = true;
           };
         };
-        nix = {
-          nh = enabled;
-          index = enabled;
+        security = {
+          sudonopass = enabled;
         };
-        security.sudonopass = enabled;
+        services = {
+          fwupd = enabled;
+          #krb5 = enabled;
+        };
         utils = {
           dev = true;
           sysadmin = true;
         };
-      };
 
-      defaults.web = {
-        domainName = "";
-        acmeEmail = "";
+        virtualisation = {
+          libvirtd = enabled;
+        };
       };
-
     };
   };
 }
-
