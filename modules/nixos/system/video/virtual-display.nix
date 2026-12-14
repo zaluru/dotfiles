@@ -8,7 +8,6 @@ let
 
   inherit (lib) mkEnableOption mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   cfg = config.mine.system.virtual-display;
 
 in

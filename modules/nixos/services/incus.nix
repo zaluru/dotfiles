@@ -2,14 +2,12 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 let
 
-  inherit (lib) mkIf types mkForce;
+  inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   cfg = config.mine.services.incus;
 
 in
@@ -63,6 +61,9 @@ in
           ## press ok
           ## YOU ARE IN INCUSE WEB UI :D
 
+          # cli on client device:
+          ## incus remote add quasar https://incus.quasar.h.zaluru.com:8888 --accept-certificate --tls-p12 ~/downloads-old/incus-ui.pfx
+
           # END TLS AUTH
 
           #"oidc.issuer" = "https://idm.i.zaluru.com/ui/oauth2";
@@ -114,17 +115,21 @@ in
       };
     };
 
-    networking.nftables.enable = true;
-    networking.firewall.interfaces.incusbr0.allowedTCPPorts = [
-      53
-      67
-      8888 # Incus
-    ];
-    networking.firewall.interfaces.incusbr0.allowedUDPPorts = [
-      53
-      67
-      8888 # Incus
-    ];
+    networking = {
+      nftables.enable = lib.mkForce true;
+      firewall = {
+        interfaces.incusbr0.allowedTCPPorts = [
+          53
+          67
+          8888 # Incus
+        ];
+        interfaces.incusbr0.allowedUDPPorts = [
+          53
+          67
+          8888 # Incus
+        ];
+      };
+    };
 
     users.users."zaluru".extraGroups = [ "incus-admin" ];
 

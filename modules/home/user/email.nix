@@ -18,7 +18,7 @@ in
   config = mkIf cfg.enable {
     home-manager.sharedModules = [ inputs.nix-private-config.homeManagerModules.email ];
 
-    home-manager.users.${user.name} = { lib, ... }: {
+    home-manager.users.${user.name} = _: {
 
       accounts.email.accounts = {
         # Configured in the nix-private-config home manager module

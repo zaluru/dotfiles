@@ -84,7 +84,7 @@ in
 
     (mkIf cfg.full-version.enable {
       nixpkgs.overlays = [
-        (self: super: {
+        (_self: super: {
           renoise = super.renoise.override {
             releasePath = super.fetchurl {
               url = "file://${toString "${releasesPath}/rns_${builtins.replaceStrings [ "." ] [ "_" ] cfg.full-version.version}_${super.stdenv.hostPlatform.system}.tar.gz"}";

@@ -1,6 +1,6 @@
 rec {
   overlay =
-    final: prev:
+    final: _prev:
     let
       dirContents = builtins.readDir ../pkgs;
       genPackage = name: {

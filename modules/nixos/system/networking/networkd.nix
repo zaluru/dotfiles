@@ -1,8 +1,7 @@
 { lib, config, ... }:
 let
 
-  inherit (lib) mkEnableOption mkIf types;
-  inherit (lib.zaluru) mkOpt;
+  inherit (lib) mkEnableOption mkIf;
   cfg = config.mine.system.networking.networkd;
 
 in

@@ -2,13 +2,12 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 let
 
   inherit (config.mine) user;
-  inherit (lib) mkEnableOption mkIf;
+  inherit (lib) mkEnableOption;
   cfg = config.mine.apps.zed;
 
 in

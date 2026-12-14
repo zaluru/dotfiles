@@ -17,9 +17,9 @@ in
 
   config = mkIf cfg.enable {
     /*
-    nixpkgs.config.permittedInsecurePackages = [
-        "electron-25.9.0"
-    ];
+      nixpkgs.config.permittedInsecurePackages = [
+          "electron-25.9.0"
+      ];
     */
     environment.systemPackages = with pkgs.unstable; [
       obsidian

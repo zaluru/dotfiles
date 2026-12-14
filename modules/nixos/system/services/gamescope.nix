@@ -1,12 +1,9 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 let
-
-  inherit (config.mine) user;
   inherit (lib) mkEnableOption mkIf;
   cfg = config.mine.system.services.gamescope;
 

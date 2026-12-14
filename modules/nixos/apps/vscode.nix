@@ -7,7 +7,7 @@
 let
 
   inherit (config.mine) user;
-  inherit (lib) mkEnableOption mkIf;
+  inherit (lib) mkEnableOption;
   cfg = config.mine.apps.vscode;
 
 in

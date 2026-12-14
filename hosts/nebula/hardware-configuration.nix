@@ -109,7 +109,7 @@
         # provides both rusticl and the old clover, clover breaks davinci resolve
         # can choose between rocm and opencl with
         # OCL_ICD_VENDORS=rusticl.icd davinci-resolve
-        
+
         mesa.opencl
       ];
       extraPackages32 = with pkgs; [

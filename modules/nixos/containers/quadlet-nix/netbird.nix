@@ -1,15 +1,12 @@
 {
   lib,
   config,
-  pkgs,
-  inputs,
   ...
 }:
 let
 
   inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   cfg = config.mine.container.quadlet-nix.netbird;
 
 in
@@ -278,24 +275,26 @@ in
       };
     };
 
-    networking.firewall.allowedTCPPorts = [
-      80
-      443
-      3478
-      10000
-      33080
-    ];
-    networking.firewall.allowedUDPPorts = [
-      3478
-      5349
-      33080
-    ];
-    networking.firewall.allowedUDPPortRanges = [
-      {
-        from = 40000;
-        to = 40050;
-      }
-    ]; # TURN ports
+    networking.firewall = {
+      allowedTCPPorts = [
+        80
+        443
+        3478
+        10000
+        33080
+      ];
+      allowedUDPPorts = [
+        3478
+        5349
+        33080
+      ];
+      allowedUDPPortRanges = [
+        {
+          from = 40000;
+          to = 40050;
+        }
+      ]; # TURN ports
+    };
 
     systemd.tmpfiles.rules = [
       "d /etc/services-secrets/netbird 0750 netbird netbird -"

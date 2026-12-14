@@ -2,14 +2,12 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 let
 
   inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt enabled;
-  inherit (config.mine) user;
   cfg = config.mine.trait.base;
 
 in

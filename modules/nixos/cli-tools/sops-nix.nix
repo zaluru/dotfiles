@@ -10,10 +10,7 @@ let
   inherit (lib)
     mkEnableOption
     mkIf
-    mkOption
-    types
     ;
-  inherit (lib.zaluru) mkOpt mkOpt_;
   cfg = config.mine.cli-tools.sops-nix;
 
   ssm_systemd_config = mkIf cfg.ageKeyFile.ageKeyInSSM.enable {
@@ -61,7 +58,7 @@ in
         options = {
           path = lib.mkOption {
             description = "Path to age key file used for sops decryption.";
-            type = (lib.types.nullOr lib.types.path);
+            type = lib.types.nullOr lib.types.path;
             default = null;
           };
           ageKeyInSSM = lib.mkOption {
@@ -72,16 +69,14 @@ in
                 enable = lib.mkEnableOption "Runs systemd service to pull key from SSM Parameter store";
                 paramName = lib.mkOption {
                   description = "SSM Parameter name containing age key";
-                  type = (lib.types.nullOr lib.types.path);
+                  type = lib.types.nullOr lib.types.path;
                   default = null;
                 };
                 region = lib.mkOption {
-                  type = (
-                    lib.types.enum [
-                      "us-west-2"
-                      "us-east-1"
-                    ]
-                  );
+                  type = lib.types.enum [
+                    "us-west-2"
+                    "us-east-1"
+                  ];
                   default = "us-east-1";
                   description = "AWS region for SSM parameter";
                 };
@@ -104,10 +99,12 @@ in
 
     sops = {
       inherit (config.mine.cli-tools.sops-nix) defaultSopsFile;
-      age.keyFile = config.mine.cli-tools.sops-nix.ageKeyFile.path;
-      # TODO make this an option
-      age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
-      age.generateKey = true;
+      age = {
+        keyFile = config.mine.cli-tools.sops-nix.ageKeyFile.path;
+        # TODO make this an option
+        sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+        generateKey = true;
+      };
     };
 
     systemd.services.decrypt-sops-after-network =

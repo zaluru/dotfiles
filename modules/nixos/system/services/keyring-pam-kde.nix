@@ -9,7 +9,7 @@ let
   inherit (lib) mkEnableOption mkIf mkForce;
   cfg = config.mine.system.services.keyring-pam-kde;
 
-  myOverlay = final: prev: {
+  myOverlay = _final: _prev: {
     kwallet = pkgs.unstable.kwallet;
   };
 

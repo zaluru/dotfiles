@@ -19,7 +19,7 @@ let
     );
 
   files =
-    dir: collect isString (mapAttrsRecursive (path: type: concatStringsSep "/" path) (getDir dir));
+    dir: collect isString (mapAttrsRecursive (path: _type: concatStringsSep "/" path) (getDir dir));
 
   getDefaultNix =
     dir:

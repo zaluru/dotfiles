@@ -9,7 +9,6 @@ let
 
   inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   cfg = config.mine.desktop.plasma-login;
 
 in

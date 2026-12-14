@@ -1,13 +1,13 @@
 { inputs, ... }:
 let
-  unstablePkgs = final: prev: {
+  unstablePkgs = final: _prev: {
     unstable = import inputs.unstable {
       inherit (final) config;
       inherit (final.stdenv.hostPlatform) system;
     };
   };
 
-  davinciResolvePkgs = final: prev: {
+  davinciResolvePkgs = final: _prev: {
     davinci-resolve-pkgs = import inputs.davinci-resolve-pkgs {
       inherit (final) config;
       inherit (final.stdenv.hostPlatform) system;
@@ -15,7 +15,7 @@ let
   };
 
   # less disk usage, as input used 331 M, as overlay with sparseCheckout 46M
-  dashboardIconsSvg = final: prev: {
+  dashboardIconsSvg = _final: prev: {
     dashboard-icons-svg = prev.runCommand "dashboard-icons-svg" { } ''
       cp -r ${
         prev.fetchgit {

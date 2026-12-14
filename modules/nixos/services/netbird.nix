@@ -1,20 +1,13 @@
 {
   lib,
   config,
-  pkgs,
-  inputs,
   ...
 }:
 let
 
   inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   cfg = config.mine.services.netbird;
-
-  domain = "zaluru.com";
-  netbirdDomain = "netbird.${domain}";
-  clientId = "netbird";
 in
 {
   options.mine.services.netbird = {
@@ -132,23 +125,25 @@ in
       };
     };
 
-    networking.firewall.allowedTCPPorts = [
-      80
-      443
-      3478
-      10000
-      33080
-    ];
-    networking.firewall.allowedUDPPorts = [
-      3478
-      5349
-      33080
-    ];
-    networking.firewall.allowedUDPPortRanges = [
-      {
-        from = 40000;
-        to = 40050;
-      }
-    ];
+    networking.firewall = {
+      allowedTCPPorts = [
+        80
+        443
+        3478
+        10000
+        33080
+      ];
+      allowedUDPPorts = [
+        3478
+        5349
+        33080
+      ];
+      allowedUDPPortRanges = [
+        {
+          from = 40000;
+          to = 40050;
+        }
+      ];
+    };
   };
 }

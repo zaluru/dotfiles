@@ -52,7 +52,7 @@
             - set-passwords
             - ssh
           cloud_final_modules: []
-          '';
+        '';
       };
     };
 

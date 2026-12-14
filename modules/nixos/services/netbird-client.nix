@@ -2,14 +2,12 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 let
 
   inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   cfg = config.mine.services.netbird.client.main;
 
 in
@@ -95,7 +93,7 @@ in
         [
           "netbird-main-setup-key"
         ]
-        (name: {
+        (_name: {
           owner =
             config.systemd.services.${config.services.netbird.clients.main.service.name}.serviceConfig.User;
           restartUnits = [ "${config.services.netbird.clients.main.service.name}" ];

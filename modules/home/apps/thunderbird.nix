@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 let
@@ -17,7 +16,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    home-manager.users.${user.name} = { lib, ... }: {
+    home-manager.users.${user.name} = _: {
 
       programs.thunderbird = {
         enable = true;

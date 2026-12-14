@@ -7,7 +7,6 @@
 let
 
   inherit (lib) mkEnableOption mkIf;
-  inherit (config.mine) user;
   cfg = config.mine.cli-tools.git;
 
 in

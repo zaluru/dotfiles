@@ -1,15 +1,12 @@
 {
   lib,
   config,
-  pkgs,
-  inputs,
   ...
 }:
 let
 
   inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   inherit (config.virtualisation.quadlet) containers;
   cfg = config.mine.container.quadlet-nix.romm;
 

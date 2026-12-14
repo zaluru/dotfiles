@@ -1,12 +1,11 @@
 {
-  pkgs,
   lib,
   config,
   ...
 }:
 let
 
-  inherit (lib) mkEnableOption mkIf mkForce;
+  inherit (lib) mkEnableOption mkIf;
   cfg = config.mine.system.services.keyring-oo7;
 
 in

@@ -1,9 +1,13 @@
-{ lib, config, pkgs, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 let
 
   inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   cfg = config.mine.system.nix.nh;
 
 in
@@ -13,7 +17,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [ pkgs.dix ]; # Required for diffing with remote host 
+    environment.systemPackages = [ pkgs.dix ]; # Required for diffing with remote host
     programs = {
       nh = {
         enable = true;

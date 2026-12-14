@@ -2,14 +2,12 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 let
 
   inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   cfg = config.mine.services.kanidm.server;
   certDirectory = config.security.acme.certs."${cfg.domainIdm}".directory;
 
@@ -300,7 +298,7 @@ in
           "kanidm-oauth2-beszel-secret"
           "kanidm-oauth2-incus-blazar-secret"
         ]
-        (name: {
+        (_name: {
           owner = "kanidm";
           group = "kanidm";
         });

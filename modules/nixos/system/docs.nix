@@ -1,12 +1,10 @@
 {
   lib,
-  config,
-  pkgs,
   ...
 }:
 let
 
-  inherit (lib) mkIf mkForce;
+  inherit (lib) mkForce;
 
 in
 {

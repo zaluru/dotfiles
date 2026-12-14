@@ -1,7 +1,5 @@
 {
   lib,
-  config,
-  pkgs,
   inputs,
   modulesPath,
   ...
@@ -9,7 +7,6 @@
 let
 
   inherit (lib.zaluru) enabled;
-  inherit (config.mine) user;
 
 in
 {
@@ -55,7 +52,7 @@ in
             - set-passwords
             - ssh
           cloud_final_modules: []
-          '';
+        '';
       };
     };
 

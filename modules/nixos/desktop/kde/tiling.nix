@@ -2,13 +2,11 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 let
 
-  inherit (lib) mkIf types mkOption;
-  inherit (lib.zaluru) mkOpt;
+  inherit (lib) mkIf;
   inherit (config.mine) user;
   cfg = config.mine.desktop.kde;
 

@@ -1,17 +1,7 @@
 {
   lib,
-  config,
-  pkgs,
-  inputs,
   ...
 }:
-let
-
-  inherit (lib) mkIf types;
-  inherit (lib.zaluru) mkOpt;
-  cfg = config.mine.defaults.aliases;
-
-in
 {
   options.mine.defaults.aliases = lib.mkOption {
     type = lib.types.attrs;

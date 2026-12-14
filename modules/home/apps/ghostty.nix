@@ -6,7 +6,7 @@
 }:
 let
 
-  inherit (lib) mkEnableOption mkIf mkForce;
+  inherit (lib) mkEnableOption mkIf;
   inherit (config.mine) user;
   cfg = config.mine.home-manager.ghostty;
 

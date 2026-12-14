@@ -1,6 +1,5 @@
 {
   lib,
-  pkgs,
   config,
   ...
 }:
@@ -22,7 +21,7 @@ in
     services.beszel.hub = {
       enable = true;
       host = "${cfg.listenAddress}";
-      port = cfg.port;
+      inherit (cfg) port;
       environment = {
         APP_URL = "https://${cfg.domain}";
         USER_CREATION = "true"; # Creates OAUTH2 users
@@ -46,14 +45,17 @@ in
       ];
     };
 
-    sops.secrets.beszel-initial-user-email = { };
-    sops.secrets.beszel-initial-user-password = { };
-
-    sops.templates."beszel-hub-secrets-env" = {
-      content = ''
-        USER_EMAIL=${config.sops.placeholder.beszel-initial-user-email}
-        USER_PASSWORD=${config.sops.placeholder.beszel-initial-user-password}
-      '';
+    sops = {
+      secrets = {
+        beszel-initial-user-email = { };
+        beszel-initial-user-password = { };
+      };
+      templates."beszel-hub-secrets-env" = {
+        content = ''
+          USER_EMAIL=${config.sops.placeholder.beszel-initial-user-email}
+          USER_PASSWORD=${config.sops.placeholder.beszel-initial-user-password}
+        '';
+      };
     };
 
     services.caddy = {

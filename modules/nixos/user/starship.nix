@@ -3,7 +3,6 @@ let
 
   inherit (lib) mkIf;
   cfg = config.mine.user.shell.starship;
-  langs = "$aws$python$terraform$vagrant";
 
 in
 {

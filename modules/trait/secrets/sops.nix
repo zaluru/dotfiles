@@ -8,8 +8,7 @@
 let
 
   inherit (lib) mkIf types;
-  inherit (lib.zaluru) mkOpt enabled;
-  inherit (config.mine) user;
+  inherit (lib.zaluru) mkOpt;
   cfg = config.mine.trait.secrets.sops;
 
 in
@@ -21,7 +20,9 @@ in
   config = mkIf cfg.enable {
     mine = {
       cli-tools = {
-        age = enabled;
+        # TODO: move this from cli-tools
+
+        #age = enabled;
         sops-nix = {
           enable = true;
           ageKeyFile.path = "/home/zaluru/.config/sops/age/keys.txt";

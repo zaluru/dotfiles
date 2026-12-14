@@ -154,7 +154,7 @@ in
           enable = true;
           workspace = {
             lookAndFeel = "org.kde.breezedark.desktop";
-            wallpaper = cfg.wallpaper;
+            inherit (cfg) wallpaper;
           };
           kscreenlocker.appearance = {
             wallpaper = builtins.head cfg.wallpaper; # This option currently does not support a list of wallpapers for every screen

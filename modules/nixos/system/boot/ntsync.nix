@@ -1,15 +1,10 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 let
-
-  inherit (config.mine) user;
   inherit (lib)
-    mkEnableOption
-    mkIf
     mkOption
     types
     ;

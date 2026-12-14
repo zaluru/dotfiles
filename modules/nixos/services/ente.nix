@@ -1,8 +1,6 @@
 {
   lib,
   config,
-  pkgs,
-  inputs,
   ...
 }:
 let
@@ -64,36 +62,41 @@ in
       };
     };
 
-    services.caddy.virtualHosts."accounts.e.zaluru.com".extraConfig = ''
-      reverse_proxy http://127.0.0.1:8080 {
-        header_down X-Real-IP {http.request.remote}
-        header_down X-Forwarded-For {http.request.remote}
-      }
-    '';
-    services.caddy.virtualHosts."albums.e.zaluru.com".extraConfig = ''
-      reverse_proxy http://127.0.0.1:8080 {
-        header_down X-Real-IP {http.request.remote}
-        header_down X-Forwarded-For {http.request.remote}
-      }
-    '';
-    services.caddy.virtualHosts."cast.e.zaluru.com".extraConfig = ''
-      reverse_proxy http://127.0.0.1:8080 {
-        header_down X-Real-IP {http.request.remote}
-        header_down X-Forwarded-For {http.request.remote}
-      }
-    '';
-    services.caddy.virtualHosts."photos.e.zaluru.com".extraConfig = ''
-      reverse_proxy http://127.0.0.1:8080 {
-        header_down X-Real-IP {http.request.remote}
-        header_down X-Forwarded-For {http.request.remote}
-      }
-    '';
-    services.caddy.virtualHosts."api.e.zaluru.com".extraConfig = ''
-      reverse_proxy localhost:8080 {
-        header_up Connection "Upgrade"
-        header_up Upgrade "websocket"
-      }
-    '';
+    services.caddy = {
+      virtualHosts = {
+        "accounts.e.zaluru.com".extraConfig = ''
+          reverse_proxy http://127.0.0.1:8080 {
+            header_down X-Real-IP {http.request.remote}
+            header_down X-Forwarded-For {http.request.remote}
+          }
+        '';
+
+        "albums.e.zaluru.com".extraConfig = ''
+          reverse_proxy http://127.0.0.1:8080 {
+            header_down X-Real-IP {http.request.remote}
+            header_down X-Forwarded-For {http.request.remote}
+          }
+        '';
+        "cast.e.zaluru.com".extraConfig = ''
+          reverse_proxy http://127.0.0.1:8080 {
+            header_down X-Real-IP {http.request.remote}
+            header_down X-Forwarded-For {http.request.remote}
+          }
+        '';
+        "photos.e.zaluru.com".extraConfig = ''
+          reverse_proxy http://127.0.0.1:8080 {
+            header_down X-Real-IP {http.request.remote}
+            header_down X-Forwarded-For {http.request.remote}
+          }
+        '';
+        "api.e.zaluru.com".extraConfig = ''
+          reverse_proxy localhost:8080 {
+            header_up Connection "Upgrade"
+            header_up Upgrade "websocket"
+          }
+        '';
+      };
+    };
 
     sops.secrets =
       lib.genAttrs
@@ -106,7 +109,7 @@ in
           "ente-s3-secret"
           "ente-s3-key"
         ]
-        (name: {
+        (_name: {
           owner = "ente";
         });
   };

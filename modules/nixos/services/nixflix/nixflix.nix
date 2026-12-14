@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  pkgs,
   inputs,
   ...
 }:
@@ -9,7 +8,6 @@ let
 
   inherit (lib) mkIf types;
   inherit (lib.zaluru) mkOpt;
-  inherit (config.mine) user;
   cfg = config.mine.services.nixflix;
 
 in
@@ -116,14 +114,14 @@ in
         };
       };
       /*
-      sabnzbd = {
-        enable = true;
-        settings = {
-          misc.api_key = {
-            _secret = config.sops.secrets."sabnzbd/api_key".path;
+        sabnzbd = {
+          enable = true;
+          settings = {
+            misc.api_key = {
+              _secret = config.sops.secrets."sabnzbd/api_key".path;
+            };
           };
         };
-      };
       */
       jellyfin = {
         enable = true;
