@@ -2,12 +2,16 @@
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+
     import-tree.url = "github:denful/import-tree";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     musnix.url = "github:musnix/musnix";
-    nixarr.url = "github:rasmus-kirk/nixarr";
+    quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
+    jovian.url = "github:Jovian-Experiments/Jovian-NixOS/0675c52b1fb3b358c5d4c835f8d879f1428f4c71";
+    nixarr.url = "github:rasmus-kirk/nixarr";
 
     nix-private-config = {
       url = "git+ssh://git@codeberg.org/zaluru/nix-private-config.git?ref=main&shallow=1";
@@ -20,25 +24,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixflix = {
-      url = "github:kiriwalawren/nixflix";
+    disko = {
+      url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-
-    astronvim = {
-      url = "github:AstroNvim/AstroNvim/v3.40.3";
-      flake = false;
-    };
-
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
     };
 
     nixos-generators = {
@@ -51,17 +47,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.11";
-    };
-
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS/0675c52b1fb3b358c5d4c835f8d879f1428f4c71";
     };
 
     microvm = {
@@ -69,231 +57,171 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
-
-    # Pinned packages
-    # You can find the nixpkgs reference easly at https://www.nixhub.io/
-    davinci-resolve-pkgs.url = "github:nixos/nixpkgs/d7bdd02a6b4b47fc8706eb3d1aee52bcf7c8a060"; # version 21.1.2
-
     steam-config-nix = {
       url = "github:different-name/steam-config-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    #nixos-wsl = {
-    #  url = "github:nix-community/NixOS-WSL";
-    #  inputs.nixpkgs.follows = "nixpkgs";
-    #};
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    #stylix = {
-    #  url = "github:danth/stylix";
-    #  inputs = {
-    #    nixpkgs.follows = "nixpkgs";
-    # };
-    #};
+    nixflix = {
+      url = "github:kiriwalawren/nixflix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    #affinity-nix.url = "github:mrshmllow/affinity-nix";
+    # Pinned packages
+    # https://www.nixhub.io/
+    davinci-resolve-pkgs.url = "github:nixos/nixpkgs/d7bdd02a6b4b47fc8706eb3d1aee52bcf7c8a060"; # 21.1.2
   };
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      unstable,
-      home-manager,
-      import-tree,
-      nix-private-config,
-      plasma-manager,
-      nix-flatpak,
-      astronvim,
-      disko,
-      nixos-generators,
-      nix-index-database,
-      nixvim,
-      sops-nix,
-      nixarr,
-      nixos-hardware,
-      jovian,
-      microvm,
-      quadlet-nix,
-      proxmox-nixos,
-      nixflix,
-      #stylix,
-      #nixos-wsl,
-      #affinity-nix,
-      ...
-    }@inputs:
+    inputs@{ self, nixpkgs, ... }:
     let
+      inherit (inputs)
+        disko
+        nix-index-database
+        microvm
+        ;
+
       lib = nixpkgs.lib.extend (
-        self: super: {
+        self: _super: {
           zaluru = import ./lib {
             inherit inputs;
             lib = self;
           };
         }
       );
+
+      specialArgs = {
+        inherit inputs lib;
+      };
+
       supportedSystems = [
         "x86_64-linux"
         "aarch64-linux"
       ];
+
       forEachSupportedSystem =
         f:
-        nixpkgs.lib.genAttrs supportedSystems (
+        lib.genAttrs supportedSystems (
           system:
           f {
-            pkgs = import nixpkgs { inherit system; };
+            inherit system;
+            pkgs = import nixpkgs {
+              inherit system;
+            };
           }
         );
+
+      commonModules = [
+        nix-index-database.nixosModules.nix-index
+        disko.nixosModules.disko
+      ];
+
+      hostExtraModules = {
+        nebula = [
+          microvm.nixosModules.host
+        ];
+
+        quasar = [
+          microvm.nixosModules.host
+        ];
+      };
+
+      hostDirectories = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts);
+
+      mkSystem =
+        {
+          modules,
+          system ? null,
+        }:
+        nixpkgs.lib.nixosSystem (
+          {
+            inherit specialArgs modules;
+          }
+          // lib.optionalAttrs (system != null) {
+            inherit system;
+          }
+        );
+
+      mkHost =
+        name: _:
+        let
+          hostDir = ./hosts + "/${name}";
+
+          host = import hostDir;
+
+          extraModules = hostExtraModules.${name} or [ ];
+
+        in
+        mkSystem {
+          modules = host.modules ++ commonModules ++ extraModules;
+
+          system = host.system or null;
+        };
+
+      nixosConfigurations = lib.mapAttrs mkHost hostDirectories;
+
     in
     {
-      nixosConfigurations = {
-        "nebula" = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            inherit lib;
-          };
-          modules = [
-            ./hosts/nebula/configuration.nix
-            nix-index-database.nixosModules.nix-index
-            disko.nixosModules.disko
-            microvm.nixosModules.host
-          ];
-        };
-        "quasar" = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            inherit lib;
-          };
-          modules = [
-            ./hosts/quasar/configuration.nix
-            nix-index-database.nixosModules.nix-index
-            disko.nixosModules.disko
-            microvm.nixosModules.host
-          ];
-        };
-        "blazar" = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            inherit lib;
-          };
-          modules = [
-            ./hosts/blazar/configuration.nix
-            nix-index-database.nixosModules.nix-index
-            disko.nixosModules.disko
-          ];
-        };
-        "proteus" = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            inherit lib;
-          };
-          modules = [
-            ./hosts/nebula/configuration.nix
-            nix-index-database.nixosModules.nix-index
-            disko.nixosModules.disko
-          ];
-        };
-        "work-laptop" = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            inherit lib;
-          };
-          modules = [
-            ./hosts/work-laptop/configuration.nix
-            nix-index-database.nixosModules.nix-index
-            disko.nixosModules.disko
-            nixos-hardware.nixosModules.dell-latitude-e7240
-          ];
-        };
-        "incus-nextcloud" = inputs.nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            inherit lib;
-          };
-          modules = [
-            "${inputs.nixpkgs}/nixos/modules/virtualisation/lxc-container.nix"
-            ./systems/incus/container/nextcloud/configuration.nix
-          ];
-        };
-        "microvm-nextcloud" = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            inherit lib;
-          };
-          modules = [
-            ./hosts/microvm-nextcloud/configuration.nix
-            microvm.nixosModules.microvm
-          ];
-        };
-        "installer-cloud" = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            inherit lib;
-          };
-          modules = [
-            ./systems/x86_64-cloud/default.nix
-            nix-index-database.nixosModules.nix-index
-          ];
-        };
+      inherit nixosConfigurations;
+
+      packages.x86_64-linux = {
+        # iso = mkImage "iso" [
+        #   ./systems/x86_64-iso/default.nix
+        #   diskoModule
+        # ];
+
+        # vm-nogui = mkImage "vm-nogui" [
+        #   ./systems/x86_64-vm-nogui
+        # ];
+
+        # cloud = self.nixosConfigurations.installer-cloud.config.system.build.images.qemu;
       };
-      packages = forEachSupportedSystem (
-        { pkgs }:
+
+      checks = forEachSupportedSystem (
+        { system, ... }:
         {
-          iso = nixos-generators.nixosGenerate {
-            specialArgs = {
-              inherit inputs;
-              inherit lib;
+          pre-commit = inputs.git-hooks.lib.${system}.run {
+            src = ./.;
+
+            hooks = {
+              nixfmt.enable = true;
+              statix.enable = true;
+              deadnix.enable = true;
             };
-            system = "x86_64-linux";
-            format = "iso";
-            modules = [
-              ./systems/x86_64-iso/default.nix
-              nix-index-database.nixosModules.nix-index
-              disko.nixosModules.disko
-            ];
-          };
-          cloud = self.nixosConfigurations.installer-cloud.config.system.build.images.qemu;
-          vm-nogui = nixos-generators.nixosGenerate {
-            specialArgs = {
-              inherit inputs;
-              inherit lib;
-            };
-            system = "x86_64-linux";
-            format = "vm-nogui";
-            modules = [
-              ./systems/x86_64-vm-nogui
-              nix-index-database.nixosModules.nix-index
-            ];
           };
         }
       );
 
+      formatter = forEachSupportedSystem (
+        { pkgs, ... }:
+        pkgs.nixfmt-tree
+      );
+
       devShells = forEachSupportedSystem (
-        { pkgs }:
+        { pkgs, system }:
+        let
+          preCommit = self.checks.${system}.pre-commit;
+
+          mkDevShell =
+            packages:
+            pkgs.mkShell {
+              inherit (preCommit) shellHook;
+              packages = preCommit.enabledPackages ++ packages;
+            };
+
+        in
         {
-          tf =
-            with pkgs;
-            mkShell {
-              buildInputs = [
-                opentofu
-                awscli2
-              ];
-            };
-          python =
-            with pkgs;
-            mkShell {
-              buildInputs = [
-                python312Full
-                (python312.withPackages (
-                  ps:
-                  with ps;
-                  with python312Packages;
-                  [
-                    requests
-                  ]
-                ))
-              ];
-            };
+          default = mkDevShell [ ];
+
+          tf = mkDevShell [
+            pkgs.opentofu
+            pkgs.awscli2
+          ];
         }
       );
     };
