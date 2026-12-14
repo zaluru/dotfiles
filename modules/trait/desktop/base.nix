@@ -29,9 +29,11 @@ in
 
       apps = {
         brave = enabled;
-        discord = enabled;
         # TODO: very cool, browser profile in RAM: https://wiki.archlinux.org/title/Profile-sync-daemon
-        firefox = enabled;
+        firefox = {
+          enable = true;
+          enableVicinaeIntegration = true;
+        };
         gimp = enabled;
         inkscape = enabled;
         obsidian = enabled;

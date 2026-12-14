@@ -30,6 +30,7 @@ in
           bitwarden = enabled;
           ente-auth = enabled;
           grayjay = enabled;
+          discord = enabled;
         };
       };
     };
