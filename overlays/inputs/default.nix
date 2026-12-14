@@ -21,9 +21,9 @@ let
         prev.fetchgit {
           name = "dashboard-icons-svg";
           url = "https://github.com/homarr-labs/dashboard-icons";
-          rev = "0f2fc5a515ede104e640da39e5c185d5c1ae9d84";
+          rev = "a3b1928ca23eb004d33577c7473474aeb0d58bef";
           sparseCheckout = [ "svg" ];
-          hash = "sha256-uR4LVPznWCH50dAANaqPzkZqK8lqt7koXJbZTeRiM5g=";
+          hash = "sha256-tfsitrj6Y/OLs7+mpKIDakEoT8ceRmTQEctue2yH7f0=";
         }
       }/svg $out
     '';
