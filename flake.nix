@@ -133,6 +133,10 @@
 
       hostDirectories = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts);
 
+      incusContainerDirectories = lib.filterAttrs (_: type: type == "directory") (
+        builtins.readDir ./systems/incus/container
+      );
+
       mkSystem =
         { modules }:
         nixpkgs.lib.nixosSystem {
@@ -144,7 +148,6 @@
         let
           hostDir = ./hosts + "/${name}";
           extraModules = hostExtraModules.${name} or [ ];
-
         in
         mkSystem {
           modules = [
@@ -154,7 +157,25 @@
           ++ extraModules;
         };
 
-      nixosConfigurations = lib.mapAttrs mkHost hostDirectories;
+      mkIncusContainer =
+        name: _:
+        let
+          containerDir = ./systems/incus/container + "/${name}";
+        in
+        mkSystem {
+          modules = [
+            "${inputs.nixpkgs}/nixos/modules/virtualisation/lxc-container.nix"
+            (import containerDir)
+          ]
+          ++ commonModules;
+        };
+
+      nixosConfigurations =
+        (lib.mapAttrs mkHost hostDirectories)
+        // (lib.mapAttrs' (name: value: {
+          name = "incus-${name}";
+          value = mkIncusContainer name value;
+        }) incusContainerDirectories);
 
     in
     {
