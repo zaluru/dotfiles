@@ -103,7 +103,7 @@ in
           #musnix = enabled;
         };
         boot = {
-          grub = enabled;
+          limine = enabled;
           plymouth = enabled;
         };
         networking = {

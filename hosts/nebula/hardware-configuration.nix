@@ -21,11 +21,6 @@
     loader = {
       efi.canTouchEfiVariables = false;
       timeout = 1;
-      grub = {
-        forceInstall = true;
-        useOSProber = false; # Make that an option
-        memtest86.enable = true;
-      };
     };
     initrd = {
       availableKernelModules = [
