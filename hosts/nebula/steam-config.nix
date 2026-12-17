@@ -58,6 +58,11 @@ let
       compatTool = "proton-cachyos-11.0-20261015-slr-x86_64";
     };
 
+    "2694490" = {
+      name = "Path_of_Exile_2";
+      compatTool = "GE-Proton11-17-x86_64";
+    };
+
     "1874880".name = "Arma Reforger";
     "1062090".name = "Timberborn";
     "892970".name = "Valheim";
