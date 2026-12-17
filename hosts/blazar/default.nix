@@ -14,9 +14,9 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ./tests.nix
     ../../overlays/inputs
     (inputs.import-tree ../../modules)
+    "${inputs.nix-private-config}/hosts/${hostName}/tests.nix"
     inputs.nix-private-config.nixosModules.configs
   ];
 

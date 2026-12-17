@@ -21,10 +21,10 @@ in
     ./specialisation-kde.nix
     ./specialisation-focus.nix
     ./internet-sharing.nix
-    ./tests.nix
     #./specialisation-steam-ui.nix
     ../../overlays/inputs
     (inputs.import-tree ../../modules)
+    "${inputs.nix-private-config}/hosts/${hostName}/tests.nix"
     inputs.nix-private-config.nixosModules.configs
   ];
 

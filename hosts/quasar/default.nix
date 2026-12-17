@@ -17,9 +17,9 @@ in
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
     ./hardware-configuration.nix
-    ./tests.nix
     ../../overlays/inputs
     (inputs.import-tree ../../modules)
+    "${inputs.nix-private-config}/hosts/${hostName}/tests.nix"
     inputs.nix-private-config.nixosModules.configs
   ];
 
