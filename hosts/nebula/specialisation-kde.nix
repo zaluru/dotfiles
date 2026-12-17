@@ -40,7 +40,6 @@ in
           };
           waydroid = enabled;
           bruno = enabled;
-          #puddletag = enabled;
           vlc = enabled;
           zed = enabled;
           obs = enabled;
@@ -67,11 +66,9 @@ in
             upscayl = enabled;
             blockbench = enabled;
             material-maker = enabled;
-            drawy = enabled;
 
             ## Games
             prism-launcher = enabled;
-            beyond-all-reason = enabled;
             retrodeck = enabled;
             taisei-project = enabled;
           };
