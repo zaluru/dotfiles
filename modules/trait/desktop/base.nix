@@ -43,6 +43,7 @@ in
         mpv = enabled;
         vscode = enabled;
         remmina = enabled;
+        misc-usr-fix = enabled;
       };
 
       cli-tools = {
