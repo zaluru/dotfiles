@@ -74,6 +74,7 @@ let
     "1894430".name = "Plan_B_Terraform";
     "1270580".name = "Mind_Over_Magic";
     "2719750".name = "Star_Birds";
+    "1437760".name = "Peripeteia";
   };
 in
 {
