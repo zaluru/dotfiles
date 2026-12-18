@@ -27,7 +27,7 @@ let
   gamemoderun = lib.getExe' pkgs.gamemode "gamemoderun";
 
   defaults = {
-    compatTool = "GE-Proton11-12-x86_64";
+    compatTool = "GE-Proton11-19-x86_64";
     env = {
       LD_PRELOAD = "";
       PROTON_ENABLE_WAYLAND = 1;
@@ -58,11 +58,6 @@ let
       compatTool = "proton-cachyos-11.0-20261015-slr-x86_64";
     };
 
-    "2694490" = {
-      name = "Path_of_Exile_2";
-      compatTool = "GE-Proton11-17-x86_64";
-    };
-
     "1874880".name = "Arma Reforger";
     "1062090".name = "Timberborn";
     "892970".name = "Valheim";
@@ -74,6 +69,7 @@ let
     "1894430".name = "Plan_B_Terraform";
     "1270580".name = "Mind_Over_Magic";
     "2719750".name = "Star_Birds";
+    "2694490".name = "Path_of_Exile_2";
     "1437760".name = "Peripeteia";
   };
 in
