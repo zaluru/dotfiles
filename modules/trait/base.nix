@@ -32,7 +32,7 @@ in
         kanidm.client = enabled;
         # TODO: check if it's possible to run both ssh-agent and yubikey-agent
         #ssh-agent = enabled;
-        yubikey-agent = enabled;
+        #yubikey-agent = enabled;
       };
 
       system = {

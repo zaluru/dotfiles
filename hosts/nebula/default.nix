@@ -93,9 +93,9 @@ in
       services = {
         lact = enabled;
         #sunshine = enabled;
-        yubikey-agent = enabled;
+        #yubikey-agent = enabled;
         gpg-agent = enabled;
-        ssh-agent.enable = lib.mkForce false;
+        ssh-agent = enabled;
       };
 
       system = {
@@ -117,7 +117,13 @@ in
           index = enabled;
           github-access-token = enabled;
         };
-        security.sudonopass = enabled;
+        security = {
+          sudonopass = enabled;
+          tpm = {
+            enable = true;
+            ssh-agent-support = true;
+          };
+        };
         services = {
           #fix-8bitdo-ubc = enabled;
           fwupd = enabled;
