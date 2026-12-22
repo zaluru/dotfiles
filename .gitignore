@@ -2,3 +2,4 @@ result
 .stfolder
 builds/
 nixos.qcow*
+.pre-commit-config.yaml
