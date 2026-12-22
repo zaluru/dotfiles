@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 let
@@ -78,138 +77,6 @@ in
                     icon = "https://cdn.search.brave.com/serp/v3/_app/immutable/assets/favicon.D8QUkFNh.ico";
                   };
 
-                  "Nix Packages" = {
-                    urls = [
-                      {
-                        template = "https://search.nixos.org/packages";
-                        params = [
-                          {
-                            name = "query";
-                            value = "{searchTerms}";
-                          }
-                        ];
-                      }
-                    ];
-                    icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-                    definedAliases = [ "@np" ];
-                  };
-
-                  "Nix Packages Issuse" = {
-                    urls = [
-                      {
-                        template = "https://github.com/NixOS/nixpkgs/issues";
-                        params = [
-                          {
-                            name = "q";
-                            value = "is%3Aissue+state%3Aopen+{searchTerms}";
-                          }
-                        ];
-                      }
-                    ];
-                    icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-                    definedAliases = [ "@npi" ];
-                  };
-
-                  "Nix Options" = {
-                    urls = [
-                      {
-                        template = "https://search.nixos.org/options";
-                        params = [
-                          {
-                            name = "query";
-                            value = "{searchTerms}";
-                          }
-                        ];
-                      }
-                    ];
-                    icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-                    definedAliases = [ "@no" ];
-                  };
-
-                  "Nix Discourse" = {
-                    urls = [
-                      {
-                        template = "https://discourse.nixos.org/search";
-                        params = [
-                          {
-                            name = "q";
-                            value = "{searchTerms}";
-                          }
-                        ];
-                      }
-                    ];
-                    icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-                    definedAliases = [ "@nd" ];
-                  };
-
-                  "Home Manager" = {
-                    urls = [
-                      {
-                        template = "https://search.nixos.org/options";
-                        params = [
-                          {
-                            name = "source";
-                            value = "home_manager";
-                          }
-                          {
-                            name = "query";
-                            value = "{searchTerms}";
-                          }
-                        ];
-                      }
-                    ];
-                    icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-                    definedAliases = [ "@hm" ];
-                  };
-
-                  "NixOS Wiki" = {
-                    urls = [
-                      {
-                        template = "https://wiki.nixos.org/w/index.php";
-                        params = [
-                          {
-                            name = "search";
-                            value = "{searchTerms}";
-                          }
-                        ];
-                      }
-                    ];
-                    icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-                    definedAliases = [ "@nw" ];
-                  };
-
-                  "Flathub" = {
-                    urls = [
-                      {
-                        template = "https://flathub.org/en/apps/search";
-                        params = [
-                          {
-                            name = "q";
-                            value = "{searchTerms}";
-                          }
-                        ];
-                      }
-                    ];
-                    icon = "https://dl.flathub.org/assets/_next/public/favicon.svg";
-                    definedAliases = [ "@fh" ];
-                  };
-
-                  "ProtonDB" = {
-                    urls = [
-                      {
-                        template = "https://www.protondb.com/search";
-                        params = [
-                          {
-                            name = "q";
-                            value = "{searchTerms}";
-                          }
-                        ];
-                      }
-                    ];
-                    icon = "https://head.protondb.pages.dev/sites/protondb/images/favicon-16x16.png";
-                    definedAliases = [ "@pdb" ];
-                  };
-
                   bing.metaData.hidden = true;
                   google.metaData.hidden = true;
                   ddg.metaData.hidden = true;
@@ -248,6 +115,13 @@ in
 
             # Bitwarden
             "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
+              installation_mode = "force_installed";
+              updates_disabled = false;
+              private_browsing = false;
+            };
+
+            # Oxocarbon theme
+            "{63ff7a21-df6b-4f11-b95a-159b931e3fe2}" = {
               installation_mode = "force_installed";
               updates_disabled = false;
               private_browsing = false;
