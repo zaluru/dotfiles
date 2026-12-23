@@ -58,7 +58,7 @@ in
       createHome = true;
       uid = 1000;
       openssh.authorizedKeys.keys = [
-        "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDpspkJsoWurcoBpmqBhMQSBZDBvBCL3f7GpIpaW06IeLDyUmzclTIG571eDTNiQTkcnVDHyKSN3WbQL6GkvkcAU7YT1kRcECf8wYMjOjm1UFBuSX4mTcSoJqSftMZASxDVo4+g6OxbSv8JlMChVf3ni3ACx5E4KRVGhpY/E4BgbAZkHny86FwvStemPSe2BRmuTuVwvSJ8bKkmwfa1ADI81MKeqOiNhgX+1DtJnDE8c1FPBQavEgyJqK1WOshPkaheHprNE8yzKnovcagpyRKB4giOJPmDwaphEuP8ciAaiGlJa8W5kJy48TZ7YpBu7sVXBsWB3KNKWNVlXWiUs0D9 YubiKey"
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBDfTWGQuUBA4E/IzeDYIFGBzs/PApDqOhccPEUDXK4wogIK5MSYwnskJd18RFjeR6JoWAax/F4ETK6tLDRxch8OWGQDXpGINeb4gcqrxUQpcaKrQ2JahOWn96asc+oN+Mg== Nebula-TPM2"
       ];
       group = "${user.name}";
       extraGroups = [ "wheel" ];
