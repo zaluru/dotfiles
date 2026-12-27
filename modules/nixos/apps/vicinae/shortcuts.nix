@@ -15,6 +15,8 @@ let
   };
 
   shortcuts = [
+    # Generate a new id with:
+    # printf 'sct-%s\n' "$(openssl rand -hex 6)"
     {
       id = "sct-395432184cfc";
       name = "Google";
@@ -76,6 +78,13 @@ let
       alias = "!nw";
       icon = "icon://omnicast/nixos?fill=primary-text";
       url = "https://wiki.nixos.org/w/index.php?search={query}";
+    }
+    {
+      id = "sct-265dd72be061";
+      name = "NixOS Discourse";
+      alias = "!nd";
+      icon = "icon://omnicast/nixos?fill=primary-text";
+      url = "https://discourse.nixos.org/search?q={query}";
     }
   ];
 
