@@ -17,6 +17,9 @@ in
 
   };
 
+  # Nix-flatpak stores it's state in ${XDG_STATE_HOME}/home-manager/gcroots/flatpak-state.json
+  # You can remove this file so it will check every flatpak again.
+
   config = mkIf cfg.enable {
     services.flatpak.enable = true;
     home-manager.users.${user.name} = {
