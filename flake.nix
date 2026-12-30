@@ -72,6 +72,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixos-splash-plasma6 = {
+      url = "git+ssh://git@codeberg.org/zaluru/nixos-splash-plasma6.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Pinned packages
     # https://www.nixhub.io/
     davinci-resolve-pkgs.url = "github:nixos/nixpkgs/d7bdd02a6b4b47fc8706eb3d1aee52bcf7c8a060"; # 21.1.2

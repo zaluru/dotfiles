@@ -145,6 +145,7 @@ in
         pkgs.unstable.klassy
         pkgs.kdePackages.qtmultimedia # For animated wallpapers with smart-video-wallpaper-reborn
         pkgs.kdePackages.isoimagewriter
+        inputs.nixos-splash-plasma6.packages.${pkgs.system}.default
       ];
 
       # TODO: disable desktop icons when this is completed - https://github.com/nix-community/plasma-manager/issues/117
@@ -155,6 +156,10 @@ in
           workspace = {
             lookAndFeel = "org.kde.breezedark.desktop";
             colorScheme = "OxocarbonBreezeDark";
+            splashScreen = {
+              engine = "KSplashQML";
+              theme = "NixOS-Splash-Plasma6";
+            };
             inherit (cfg) wallpaper;
           };
           kscreenlocker.appearance = {
