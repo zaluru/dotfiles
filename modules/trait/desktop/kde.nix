@@ -22,6 +22,7 @@ in
         euro-office-desktop = enabled;
       };
       desktop = {
+        theme.qt.color-scheme.breez-dark-oxocarbon = enabled;
         kde = {
           enable = true;
           launcher = "vicinae";

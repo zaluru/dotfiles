@@ -154,6 +154,7 @@ in
           enable = true;
           workspace = {
             lookAndFeel = "org.kde.breezedark.desktop";
+            colorScheme = "OxocarbonBreezeDark";
             inherit (cfg) wallpaper;
           };
           kscreenlocker.appearance = {
