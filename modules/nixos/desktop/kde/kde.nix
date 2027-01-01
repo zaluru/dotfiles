@@ -145,7 +145,7 @@ in
         pkgs.unstable.klassy
         pkgs.kdePackages.qtmultimedia # For animated wallpapers with smart-video-wallpaper-reborn
         pkgs.kdePackages.isoimagewriter
-        inputs.nixos-splash-plasma6.packages.${pkgs.system}.default
+        inputs.nixos-splash-plasma6.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 
       # TODO: disable desktop icons when this is completed - https://github.com/nix-community/plasma-manager/issues/117

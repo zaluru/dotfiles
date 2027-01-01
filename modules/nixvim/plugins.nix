@@ -329,7 +329,7 @@ in
       unstable.vimPlugins.vim-shellcheck
       unstable.vimPlugins.vim-just
       unstable.vimPlugins.vim-rhubarb
-      vimPlugins.fzfWrapper
+      vimPlugins.fzf-wrapper
     ];
   };
 }
