@@ -70,7 +70,7 @@ let
       name = "ProtonDB";
       alias = "!pdb";
       icon = "icon://favicon/www.protondb.com?fallback=icon://omnicast/image?fill%3Dprimary-text";
-      url = "https://www.protondb.com/search?q=test";
+      url = "https://www.protondb.com/search?q={query}";
     }
     {
       id = "sct-43ea1b06122b";
