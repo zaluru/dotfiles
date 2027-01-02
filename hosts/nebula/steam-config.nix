@@ -71,6 +71,7 @@ let
     "2719750".name = "Star_Birds";
     "2694490".name = "Path_of_Exile_2";
     "1437760".name = "Peripeteia";
+    "2186680".name = "Warhammer_40000_Rogue_Trader";
   };
 in
 {
